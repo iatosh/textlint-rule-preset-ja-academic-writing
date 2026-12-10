@@ -11,6 +11,10 @@
 
 用語は [CONTEXT.md](CONTEXT.md)，設計判断は [docs/adr/](docs/adr/) にある．
 
+## LaTeX の原稿
+
+`.tex` の原稿は `textlint-plugin-latex2e` を入れて検査する．設定と，検査される範囲は [docs/latex.md](docs/latex.md) を参照．
+
 ## 開発
 
 [CONTRIBUTING.md](CONTRIBUTING.md) を参照．
