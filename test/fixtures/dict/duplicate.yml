@@ -1,0 +1,4 @@
+- id: same-id
+  patterns: ["あ"]
+- id: same-id
+  patterns: ["い"]
