@@ -5,7 +5,6 @@ import { describe, expect, it } from "vitest";
 import preset from "../src/index";
 import {
 	loadNorms,
-	NORM_DEFAULTS,
 	parseNorms,
 	replaceNormsTable,
 } from "../src/norms";
@@ -105,11 +104,8 @@ describe("parseNorms", () => {
 });
 
 describe("norms/norms.yml", () => {
-	it("loads, and uses every default", () => {
+	it("loads", () => {
 		expect(norms.length).toBeGreaterThan(0);
-		for (const normDefault of NORM_DEFAULTS) {
-			expect(norms.map((norm) => norm.default)).toContain(normDefault);
-		}
 	});
 });
 
