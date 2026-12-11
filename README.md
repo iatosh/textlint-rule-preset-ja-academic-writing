@@ -20,9 +20,9 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 <!-- detected-norms:start -->
 | ID | 規範 | 理由 | 既定 | 検出の種類 |
 | --- | --- | --- | --- | --- |
-| `no-vague-recent-years` | 「近年」は時期が曖昧です． | いつからの話なのかが読み手に伝わりません． | warning | 辞書 |
-| `no-colloquial-intensifier` | 話し言葉の強調表現です． | 程度が客観的に伝わりません．数値や比較で示します． | error | 辞書 |
-| `no-koto-ga-dekiru` | 「〜ことができる」は冗長になりがちです． | 可能動詞で短く書けることが多いためです． | 無効（候補） | 辞書 |
+| `no-vague-time-words` | /近年\|最近\|昨今/ | 受け取る人によって，指す期間の長さが変わる言葉です． | warning | 辞書 |
+| `no-colloquial-intensifier` | /とても\|すごく/ | 程度が客観的に伝わりません．数値や比較で示します． | error | 辞書 |
+| `no-koto-ga-dekiru` | /ことが(?:でき\|出来)/ | 可能動詞で短く書けることが多いためです． | 無効（候補） | 辞書 |
 <!-- detected-norms:end -->
 
 ### このプリセットが検出しない規範
@@ -62,7 +62,7 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 {
   "rules": {
     "preset-ja-academic-writing": {
-      "no-vague-recent-years": false,
+      "no-vague-time-words": false,
       "no-colloquial-intensifier": { "severity": "warning" },
       "no-koto-ga-dekiru": { "severity": "warning" }
     }
@@ -105,7 +105,6 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 
 - id: my-kanari
   patterns: ["かなり"]
-  message: 「かなり」は程度が伝わりません．
   reason: 読み手によって受け取る大きさが変わります．
   suggest: 約2倍
 ```
@@ -113,9 +112,8 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 | 欄 | 内容 | 省略したとき |
 |---|---|---|
 | `patterns` | 文字列，または `/正規表現/` の形の文字列の一覧（[regexp-string-matcher](https://github.com/textlint/regexp-string-matcher) の書式） | 省略できない |
-| `message` | 書き手に見せる文 | 一致した語から作る（「大幅に」は避ける表現です．） |
-| `reason` | 避ける理由．メッセージの後ろに付く | 付かない |
-| `suggest` | 言い換えの例．メッセージに出すだけで，自動修正はしない | 付かない |
+| `reason` | 避ける理由．これがメッセージになる | 一致した語から作る（「大幅に」は避ける表現です．） |
+| `suggest` | 言い換えの例．理由の後ろに出すだけで，自動修正はしない | 付かない |
 | `id` | 項目の目印．メッセージの末尾に `[id]` と付く | 付かない |
 
 自分の辞書の項目は，全体で1つの severity を共有する．textlint が severity をルール単位で決めるためである．項目を1つだけ止めるには，辞書からその行を消す．

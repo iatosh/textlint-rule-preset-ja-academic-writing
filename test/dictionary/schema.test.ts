@@ -8,7 +8,6 @@ import {
 const fields = {
 	id: "no-sample",
 	patterns: ["見本"],
-	message: "見本のメッセージ．",
 	reason: "見本の理由．",
 	default: "warning",
 };
@@ -21,7 +20,6 @@ describe("parseBuiltinDictionary", () => {
 			{
 				ruleName: "no-sample",
 				patterns: ["見本"],
-				fixedMessage: "見本のメッセージ．",
 				reason: "見本の理由．",
 				suggest: undefined,
 				labelInMessage: undefined,
@@ -32,7 +30,6 @@ describe("parseBuiltinDictionary", () => {
 
 	it.each([
 		["id", `"id" is required`],
-		["message", `"message" is required`],
 		["reason", `"reason" is required`],
 		["default", `"default" must be error, warning, or off`],
 	])("requires %s", (field, problem) => {
@@ -68,14 +65,12 @@ describe("parseUserDictionary", () => {
 		expect(parseUserDictionary("- 見本\n- /見本[一二]/", "user.yml")).toEqual([
 			{
 				patterns: ["見本"],
-				fixedMessage: undefined,
 				reason: undefined,
 				suggest: undefined,
 				labelInMessage: undefined,
 			},
 			{
 				patterns: ["/見本[一二]/"],
-				fixedMessage: undefined,
 				reason: undefined,
 				suggest: undefined,
 				labelInMessage: undefined,

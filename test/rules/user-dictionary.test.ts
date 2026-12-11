@@ -31,7 +31,7 @@ tester.run("user-dictionary", rule, {
 			errors: [
 				{
 					message:
-						"「基本的に」は例外の範囲が曖昧です． 何が例外なのかを書きます． 言い換えの例: 3つの条件を除いて [my-kihonteki]",
+						"何が例外なのかを書きます． 言い換えの例: 3つの条件を除いて [my-kihonteki]",
 					range: [0, 4],
 				},
 			],

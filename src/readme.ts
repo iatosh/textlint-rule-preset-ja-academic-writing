@@ -43,7 +43,7 @@ export function renderDetectedTable(
 		.filter((entry) => hasRule(entry.ruleName))
 		.map((entry) => [
 			`\`${entry.ruleName}\``,
-			entry.fixedMessage,
+			entry.patterns.join().replaceAll("|", "\\|"),
 			entry.reason,
 			DEFAULT_LABELS[entry.default],
 			DICTIONARY_LABEL,

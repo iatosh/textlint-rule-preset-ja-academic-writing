@@ -27,8 +27,8 @@ describe("preset", () => {
 	});
 
 	it("registers each built-in dictionary entry under its id", () => {
-		expect(preset.rules["no-vague-recent-years"]).toBeTypeOf("function");
-		expect(preset.rulesConfig["no-vague-recent-years"]).toEqual({
+		expect(preset.rules["no-vague-time-words"]).toBeTypeOf("function");
+		expect(preset.rulesConfig["no-vague-time-words"]).toEqual({
 			severity: "warning",
 		});
 		expect(preset.rulesConfig["no-colloquial-intensifier"]).toEqual({
@@ -48,7 +48,7 @@ describe("preset", () => {
 		expect(
 			result.messages.map((message) => [message.ruleId, message.severity]),
 		).toEqual([
-			["no-vague-recent-years", 1],
+			["no-vague-time-words", 1],
 			["no-colloquial-intensifier", 2],
 		]);
 	});

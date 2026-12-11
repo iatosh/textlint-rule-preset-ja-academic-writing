@@ -7,7 +7,6 @@ export type EntryDefault = Severity | "off";
 
 export type Phrase = {
 	patterns: string[];
-	fixedMessage: string | undefined;
 	reason: string | undefined;
 	suggest: string | undefined;
 	labelInMessage: string | undefined;
@@ -15,7 +14,6 @@ export type Phrase = {
 
 export type BuiltinEntry = Phrase & {
 	ruleName: string;
-	fixedMessage: string;
 	reason: string;
 	labelInMessage: undefined;
 	default: EntryDefault;
@@ -23,13 +21,7 @@ export type BuiltinEntry = Phrase & {
 
 const ID_PATTERN = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const DEFAULTS: readonly string[] = ["error", "warning", "off"];
-const USER_KEYS: readonly string[] = [
-	"id",
-	"patterns",
-	"message",
-	"reason",
-	"suggest",
-];
+const USER_KEYS: readonly string[] = ["id", "patterns", "reason", "suggest"];
 const BUILTIN_KEYS: readonly string[] = [...USER_KEYS, "default"];
 
 export class DictionaryError extends Error {
@@ -106,7 +98,6 @@ function parseEntries(text: string, source: string): unknown[] {
 type FileEntry = {
 	id: string | undefined;
 	patterns: string[];
-	message: string | undefined;
 	reason: string | undefined;
 	suggest: string | undefined;
 };
@@ -124,13 +115,12 @@ function readFileEntry(
 			throw new DictionaryError(source, position, problem);
 		};
 		if (!allowBareString) {
-			fail("must be a mapping with id, patterns, message, reason, and default");
+			fail("must be a mapping with id, patterns, reason, and default");
 		}
 		return {
 			entry: {
 				id: undefined,
 				patterns: [checkPattern(raw, fail)],
-				message: undefined,
 				reason: undefined,
 				suggest: undefined,
 			},
@@ -169,7 +159,6 @@ function readFileEntry(
 		entry: {
 			id,
 			patterns,
-			message: optionalString(raw, "message", fail),
 			reason: optionalString(raw, "reason", fail),
 			suggest: optionalString(raw, "suggest", fail),
 		},
@@ -205,7 +194,6 @@ export function parseUserDictionary(text: string, source: string): Phrase[] {
 	);
 	return entries.map((entry) => ({
 		patterns: entry.patterns,
-		fixedMessage: entry.message,
 		reason: entry.reason,
 		suggest: entry.suggest,
 		labelInMessage: entry.id,
@@ -221,12 +209,9 @@ export function parseBuiltinDictionary(
 		const fail = (problem: string): never => {
 			throw new DictionaryError(source, read.label, problem);
 		};
-		const { id, message, reason } = read.entry;
+		const { id, reason } = read.entry;
 		if (id === undefined) {
 			return fail(`"id" is required`);
-		}
-		if (message === undefined) {
-			return fail(`"message" is required`);
 		}
 		if (reason === undefined) {
 			return fail(`"reason" is required`);
@@ -238,7 +223,6 @@ export function parseBuiltinDictionary(
 		return {
 			ruleName: id,
 			patterns: read.entry.patterns,
-			fixedMessage: message,
 			reason,
 			suggest: read.entry.suggest,
 			labelInMessage: undefined,
