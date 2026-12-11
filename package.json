@@ -35,6 +35,7 @@
     "@textlint/types": "^15.8.0",
     "@types/node": "^26.6.6",
     "textlint": "^15.8.0",
+    "textlint-rule-no-doubled-joshi": "^5.1.2",
     "textlint-tester": "^15.8.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.0"
