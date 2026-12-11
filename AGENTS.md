@@ -5,7 +5,7 @@ Instructions for agents developing this repository. Rules for issues, branches, 
 ## Starting an issue
 
 1. Read the issue and its parent. Check that every issue it is Blocked by is closed; if not, stop and say which.
-2. Read the design references the issue links to.
+2. Read the design references the issue links to. If you cannot open a design log page, work from the issue, CONTEXT.md, and the code and tests, and say in your report that you could not read it.
 3. If the issue changes the design (architecture, tool choice, scope, anything expensive to reverse), present the design and get the user's agreement before writing code.
 4. Work on branch `issue-<number>-<slug>` from `main`.
 
