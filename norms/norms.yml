@@ -1,0 +1,159 @@
+# 日本語の文の規範の一覧．
+#
+# id       規範のID．検出を持つ規範では，そのまま textlint のルール名になる．
+# title    何を守るか．
+# reason   なぜ守るか．検出のメッセージと README の表に出る．
+# default  error | warning | off | none
+#          error    ほぼ確実に直すべきもの．
+#          warning  基本は避けるが，問題ない場合もあるもの．
+#          off      文脈を読まないと決まらないもの（候補）．既定では無効．
+#          none     検出を持たない．文脈層が判定する．
+# kind     検出の種類．morphological | structure | punctuation | dependency
+#          default が none のときは書かない．
+#
+# 特定の言い回しを避ける規範は，ここではなく辞書（dict/phrases.yml）に置く．
+# 学術文の組み立て方の規範（序論の構成，図表の書き方など）は載せない．
+
+# --- 形態素を見る検出 ---
+
+- id: no-renyo-chushi
+  title: 連用形で文をつながない
+  reason: 前後の関係が，時間の順なのか，原因と結果なのか，並列なのかを読み手が決められません．
+  default: warning
+  kind: morphological
+
+- id: no-passive-voice
+  title: 受動態をなるべく使わない
+  reason: 誰がその動作をしたのかが文から消えます．
+  default: "off"
+  kind: morphological
+
+- id: no-doubled-joshi
+  title: 1文の中で同じ助詞を繰り返さない
+  reason: 助詞が重なると，語と語の関係を読み違えやすくなります．
+  default: warning
+  kind: morphological
+
+# --- 回数と文の構造を見る検出 ---
+
+- id: max-sentence-length
+  title: 1文を長くしすぎない
+  reason: 長い文は，主語と述語の対応を追うのが難しくなります．
+  default: warning
+  kind: structure
+
+- id: max-commas
+  title: 1文に読点を打ちすぎない
+  reason: 読点が多い文は，たいてい複数の内容を1文に詰め込んでいます．
+  default: warning
+  kind: structure
+
+# --- 約物を見る検出 ---
+
+- id: punctuation-width
+  title: 約物の全角と半角を，その箇所の言語に合わせる
+  reason: 日本語の中に半角の約物が，英語の中に全角の約物が混ざると，字間が不ぞろいになり読みにくくなります．
+  default: warning
+  kind: punctuation
+
+- id: consistent-comma-and-period
+  title: 句読点の種類を文書の中でそろえる
+  reason: 「，．」と「、。」が混ざると，推敲していない文書に見えます．
+  default: error
+  kind: punctuation
+
+# --- 係り受けを見る検出 ---
+
+- id: no-two-topic-clauses
+  title: 「AはBで，CはDである」の形で2つの主題を1文に入れない
+  reason: 1文に主題が2つあると，どちらが文の中心なのかが分かりません．
+  default: warning
+  kind: dependency
+
+- id: subject-predicate-distance
+  title: 主語と述語を離しすぎない
+  reason: 間に長い修飾が入ると，読み手は主語を覚えたまま読み進めることになります．
+  default: warning
+  kind: dependency
+
+- id: max-predicates
+  title: 1文に述語を詰め込みすぎない
+  reason: 述語が多い文は，どの述語がどの主語を受けるのかが追いにくくなります．
+  default: warning
+  kind: dependency
+
+- id: subject-predicate-agreement
+  title: 主語と述語を対応させる
+  reason: 文の途中で主語が入れ替わると，述語が何について述べているのかが分からなくなります．
+  default: "off"
+  kind: dependency
+
+- id: long-modifier-first
+  title: 長い修飾語を短い修飾語より前に置く
+  reason: 短い修飾語が先にあると，それがすぐ後ろの語に係るように読めます．
+  default: "off"
+  kind: dependency
+
+- id: ambiguous-attachment
+  title: 係り先が2通りに読める語順を避ける
+  reason: 修飾語がどの語に係るのかで，文の意味が変わります．
+  default: "off"
+  kind: dependency
+
+- id: missing-respectively
+  title: 複数の対を1文で述べるときは対応を示す
+  reason: 「それぞれ」が無いと，どれがどれに対応するのかが決まりません．
+  default: "off"
+  kind: dependency
+
+# --- 検出を持たない規範（文脈層が判定する） ---
+
+- id: predictable-order
+  title: 次に何が来るかを読み手が予想できる順に書く
+  reason: 予想できる文は，前に戻って読み直さずに済みます．
+  default: none
+
+- id: known-before-new
+  title: 読み手が知っていることから始め，新しいことは後に置く
+  reason: 新しい情報が先に来ると，それが何の話なのかが後まで分かりません．
+  default: none
+
+- id: conclusion-first
+  title: 言いたいことを先に書き，理由や詳細は後に書く
+  reason: 先に結論があれば，読み手は後に続く説明の役割を分かって読めます．
+  default: none
+
+- id: topic-sentence-first
+  title: 段落の主題を最初の文に書く
+  reason: 最初の文を拾い読みするだけで，文書の流れが追えるようになります．
+  default: none
+
+- id: general-before-specific
+  title: 大きな話から細かい話へ進める
+  reason: 全体を知らずに細部を読むと，その細部の位置づけが分かりません．
+  default: none
+
+- id: concept-before-example
+  title: 具体例や固有の名前より先に，一般的な概念を示す
+  reason: 何の例なのかを知らないまま例を読むことになります．
+  default: none
+
+- id: no-backward-reference
+  title: 前の節や頁に戻らないと分からない書き方を避ける
+  reason: 読み手が頁をめくって戻る手間が，そのまま読みにくさになります．
+  default: none
+
+- id: parallel-granularity
+  title: 並べる要素の粒度をそろえる
+  reason: 語と節，大きな分類と小さな項目が並ぶと，並列の関係が崩れて読めます．
+  default: none
+
+- id: consistent-omitted-elements
+  title: 省略した主語や目的語が，並べた要素で食い違わないようにする
+  reason: 省略したものが要素ごとに違うと，読み手は誤った語を補います．
+  default: none
+
+- id: connective-matches-logic
+  title: 接続詞を前後の論理に合わせる
+  reason: 逆接でないところに「しかし」があると，読み手は存在しない対立を探します．
+  default: none
