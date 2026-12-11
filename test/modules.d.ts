@@ -1,4 +1,3 @@
-// These packages ship no type declarations.
 declare module "textlint-plugin-latex2e" {
 	import type { TextlintPluginCreator } from "@textlint/types";
 

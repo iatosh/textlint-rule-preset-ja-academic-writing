@@ -7,12 +7,8 @@ import latex2e from "textlint-plugin-latex2e";
 import sentenceLength from "textlint-rule-sentence-length";
 import { describe, expect, it } from "vitest";
 
-// What docs/latex.md states about linting .tex through textlint-plugin-latex2e.
-// A change in the plugin that alters any of it fails here.
-
 const WORD = "禁止語";
 
-/** Reports every occurrence of WORD in plain text, and can replace it. */
 const reportWord: TextlintRuleModule = (context) => ({
 	[context.Syntax.Str](node) {
 		const text = context.getSource(node);
@@ -121,27 +117,27 @@ describe("linting .tex through textlint-plugin-latex2e", () => {
 		expect(result.output).toBe(text.replaceAll(WORD, "許可語"));
 	});
 
-	// Limitations recorded in docs/latex.md.
+	describe("limitations recorded in docs/latex.md", () => {
+		it("does not lint captions, footnotes, or text in \\emph and \\underline", async () => {
+			const text = body(
+				[
+					`\\begin{figure}\n\\caption{図の${WORD}}\n\\end{figure}`,
+					`脚注\\footnote{脚注の${WORD}}がある．`,
+					`\\emph{斜体の${WORD}}と\\underline{下線の${WORD}}．`,
+				].join("\n\n"),
+			);
+			expect(await reportedLines(text)).toEqual([]);
+		});
 
-	it("does not lint captions, footnotes, or text in \\emph and \\underline", async () => {
-		const text = body(
-			[
-				`\\begin{figure}\n\\caption{図の${WORD}}\n\\end{figure}`,
-				`脚注\\footnote{脚注の${WORD}}がある．`,
-				`\\emph{斜体の${WORD}}と\\underline{下線の${WORD}}．`,
-			].join("\n\n"),
-		);
-		expect(await reportedLines(text)).toEqual([]);
-	});
-
-	it("reports one parse error and lints nothing when a brace is not closed", async () => {
-		const result = await kernel.lintText(
-			body(`${WORD}と，閉じていない \\textbf{強調`),
-			options,
-		);
-		expect(result.messages).toHaveLength(1);
-		expect(result.messages[0]?.message).toContain(
-			"Failed to parse text by plugin: latex2e",
-		);
+		it("reports one parse error and lints nothing when a brace is not closed", async () => {
+			const result = await kernel.lintText(
+				body(`${WORD}と，閉じていない \\textbf{強調`),
+				options,
+			);
+			expect(result.messages).toHaveLength(1);
+			expect(result.messages[0]?.message).toContain(
+				"Failed to parse text by plugin: latex2e",
+			);
+		});
 	});
 });
