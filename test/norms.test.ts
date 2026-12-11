@@ -109,8 +109,6 @@ const DETECTIONS_WITHOUT_A_RULE_YET = [
 	"no-renyo-chushi",
 	"no-passive-voice",
 	"no-doubled-joshi",
-	"max-sentence-length",
-	"max-commas",
 	"punctuation-width",
 	"consistent-comma-and-period",
 	"no-two-topic-clauses",
