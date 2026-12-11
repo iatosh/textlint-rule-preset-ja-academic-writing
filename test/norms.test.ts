@@ -43,7 +43,12 @@ describe("parseNorms", () => {
 			one({ default: "none", kind: undefined }),
 			"norms.yml",
 		);
-		expect(norm).toMatchObject({ default: "none", kind: undefined });
+		expect(norm).toEqual({
+			id: "no-sample",
+			title: "見本の題",
+			reason: "見本の理由．",
+			default: "none",
+		});
 	});
 
 	it("rejects a duplicate id and names the entry", () => {
@@ -102,9 +107,7 @@ describe("norms/norms.yml", () => {
 	});
 });
 
-// 規範 that have a 検出 in the list but no rule in the preset yet.
-// A Task that adds a rule removes its ID from here; the list ends empty.
-const NOT_IMPLEMENTED = [
+const DETECTIONS_WITHOUT_A_RULE_YET = [
 	"no-renyo-chushi",
 	"no-passive-voice",
 	"no-doubled-joshi",
@@ -121,9 +124,6 @@ const NOT_IMPLEMENTED = [
 	"missing-respectively",
 ];
 
-// Rules of the preset that are not 規範 of the list: the generic rule for the
-// writer's dictionaries, and the entries of the built-in dictionary, which is
-// the list of phrase 規範.
 function rulesOutsideTheList(): string[] {
 	const dictionary = join(root, "dict", "phrases.yml");
 	const entries = existsSync(dictionary)
@@ -140,7 +140,7 @@ describe("the list and the preset", () => {
 
 	it("every 規範 with a 検出 has a rule, except those not implemented yet", () => {
 		const missing = withDetection.filter((id) => !ruleIds.includes(id));
-		expect(missing.sort()).toEqual([...NOT_IMPLEMENTED].sort());
+		expect(missing.sort()).toEqual([...DETECTIONS_WITHOUT_A_RULE_YET].sort());
 	});
 
 	it("every rule is a 規範 of the list or comes from a dictionary", () => {

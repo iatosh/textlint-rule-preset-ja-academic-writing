@@ -13,17 +13,22 @@ export const NORM_KINDS = [
 export type NormDefault = (typeof NORM_DEFAULTS)[number];
 export type NormKind = (typeof NORM_KINDS)[number];
 
-/** One 規範 about Japanese sentences. */
-export type Norm = {
-	/** The 規範's ID; the textlint rule name when it has a 検出. */
+type NormText = {
 	id: string;
 	title: string;
 	reason: string;
-	/** "off" is a 候補; "none" has no 検出 and is judged in the 文脈層. */
-	default: NormDefault;
-	/** The kind of 検出; undefined exactly when default is "none". */
-	kind: NormKind | undefined;
 };
+
+export type DetectedNorm = NormText & {
+	default: Exclude<NormDefault, "none">;
+	kind: NormKind;
+};
+
+export type ContextOnlyNorm = NormText & {
+	default: "none";
+};
+
+export type Norm = DetectedNorm | ContextOnlyNorm;
 
 const ID_PATTERN = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const KEYS: readonly string[] = ["id", "title", "reason", "default", "kind"];
@@ -39,7 +44,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-/** Parse and validate the list of 規範. Errors name the source and the entry. */
 export function parseNorms(text: string, source: string): Norm[] {
 	let data: unknown;
 	try {
@@ -95,23 +99,24 @@ export function parseNorms(text: string, source: string): Norm[] {
 			if (kind !== undefined) {
 				fail(`"kind" must be omitted when "default" is none`);
 			}
-		} else if (
+			return { id, title, reason, default: "none" };
+		}
+		if (
 			typeof kind !== "string" ||
 			!(NORM_KINDS as readonly string[]).includes(kind)
 		) {
-			fail(`"kind" must be one of ${NORM_KINDS.join(", ")}`);
+			return fail(`"kind" must be one of ${NORM_KINDS.join(", ")}`);
 		}
 		return {
 			id,
 			title,
 			reason,
-			default: normDefault as NormDefault,
-			kind: kind as NormKind | undefined,
+			default: normDefault as DetectedNorm["default"],
+			kind: kind as NormKind,
 		};
 	});
 }
 
-/** The path of the list shipped with this package. */
 export const NORMS_PATH = join(__dirname, "..", "norms", "norms.yml");
 
 export function loadNorms(path: string = NORMS_PATH): Norm[] {
@@ -131,11 +136,10 @@ const KIND_LABELS: Record<NormKind, string> = {
 	dependency: "係り受け",
 };
 
-/** The Markdown table of 規範 that the README carries. */
 export function renderNormsTable(norms: readonly Norm[]): string {
 	const rows = norms.map(
 		(norm) =>
-			`| \`${norm.id}\` | ${norm.title} | ${norm.reason} | ${DEFAULT_LABELS[norm.default]} | ${norm.kind === undefined ? "" : KIND_LABELS[norm.kind]} |`,
+			`| \`${norm.id}\` | ${norm.title} | ${norm.reason} | ${DEFAULT_LABELS[norm.default]} | ${norm.default === "none" ? "" : KIND_LABELS[norm.kind]} |`,
 	);
 	return [
 		"| ID | 規範 | 理由 | 既定 | 検出の種類 |",
@@ -147,7 +151,6 @@ export function renderNormsTable(norms: readonly Norm[]): string {
 export const TABLE_START = "<!-- norms:start -->";
 export const TABLE_END = "<!-- norms:end -->";
 
-/** Replace the table between the two markers of a README. */
 export function replaceNormsTable(
 	readme: string,
 	norms: readonly Norm[],
