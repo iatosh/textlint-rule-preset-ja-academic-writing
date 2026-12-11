@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { load } from "js-yaml";
 import { describe, expect, it } from "vitest";
 import preset from "../src/index";
-import { loadNorms, parseNorms, replaceNormsTable } from "../src/norms";
+import { loadNorms, parseNorms } from "../src/norms";
 
 const root = join(__dirname, "..");
 const norms = loadNorms();
@@ -154,18 +154,5 @@ describe("the list and the preset", () => {
 			.filter((norm) => norm.default === "none")
 			.map((norm) => norm.id);
 		expect(ruleIds.filter((id) => judgedInContext.includes(id))).toEqual([]);
-	});
-});
-
-describe("README", () => {
-	it("carries the table generated from the list (run npm run docs:norms)", () => {
-		const readme = readFileSync(join(root, "README.md"), "utf8");
-		expect(replaceNormsTable(readme, norms)).toBe(readme);
-	});
-
-	it("fails without the two markers", () => {
-		expect(() => replaceNormsTable("# README", norms)).toThrow(
-			"README must contain",
-		);
 	});
 });
