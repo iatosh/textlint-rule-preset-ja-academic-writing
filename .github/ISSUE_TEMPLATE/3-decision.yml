@@ -1,5 +1,5 @@
 name: Decision or research
-description: A question to settle. Closed by recording the answer, not by code.
+description: A question to settle. Closed by recording the answer in the design log, in CONTEXT.md, or as code that enforces it.
 labels: ["type:task"]
 body:
   - type: markdown
@@ -27,8 +27,8 @@ body:
     attributes:
       label: Record the answer in
       options:
-        - docs/adr (new ADR)
+        - Design log (outside the repository)
         - CONTEXT.md
-        - docs/
+        - Code or a test that enforces it
     validations:
       required: true

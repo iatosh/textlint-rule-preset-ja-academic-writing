@@ -1,6 +1,6 @@
 # Contributing
 
-How work is tracked and shipped in this repository. Terms follow [CONTEXT.md](CONTEXT.md); design decisions live in [docs/adr/](docs/adr/).
+How work is tracked and shipped in this repository. Terms follow [CONTEXT.md](CONTEXT.md). Decisions are enforced by code and tests; why each was made, and what was rejected, is in the [design log](https://app.notion.com/p/433cfe47387d81bebfc1cd0cae5a3204), outside the repository.
 
 ## Issues
 
@@ -16,7 +16,7 @@ Every issue carries exactly one `type:` label and at least one `area:` label, an
 | Close reason | completed, not planned, or duplicate. |
 | Milestone | Created only once a release's contents are settled. |
 
-Use the issue forms. Links to design documents are full URLs to `main`; plain text such as "ADR-0002" is not linked.
+Use the issue forms. Links to design documents are full URLs: files on `main`, or pages of the design log.
 
 ## Branches and pull requests
 
@@ -27,7 +27,7 @@ Use the issue forms. Links to design documents are full URLs to `main`; plain te
 - The pull request body starts with `Closes #<number>`, one line per issue it closes. The branch's issue must be one of them.
 - Squash-merge by default. Use a merge commit only when every commit stands alone (a Conventional Commit message, and the code works at that commit), such as a move kept apart from the edits to the moved files; say so in the pull request body.
 - Anything outside the Task's scope goes into a new issue, not into the same pull request.
-- A design change is recorded in CONTEXT.md, an ADR, or `docs/` in the same pull request.
+- A design change is enforced in code or a test in the same pull request where one can hold it, and CONTEXT.md is updated if vocabulary changed. Its reason and the rejected alternatives go in the pull request body, and from there into the design log.
 
 CI checks the title, the `Closes` lines, and the branch name (`pr-check`), and runs lint, type checking, the build, and tests (`ci`). The `main` ruleset requires both to pass and blocks direct pushes.
 

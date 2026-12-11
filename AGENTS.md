@@ -5,7 +5,7 @@ Instructions for agents developing this repository. Rules for issues, branches, 
 ## Starting an issue
 
 1. Read the issue and its parent. Check that every issue it is Blocked by is closed; if not, stop and say which.
-2. Read the design references the issue links to.
+2. Read the design references the issue links to. If you cannot open a design log page, work from the issue, CONTEXT.md, and the code and tests, and say in your report that you could not read it.
 3. If the issue changes the design (architecture, tool choice, scope, anything expensive to reverse), present the design and get the user's agreement before writing code.
 4. Work on branch `issue-<number>-<slug>` from `main`.
 
@@ -19,7 +19,7 @@ Instructions for agents developing this repository. Rules for issues, branches, 
 
 1. Run `npm run check`, `npm run typecheck`, `npm run build`, and `npm test`.
 2. Check every Done when item and report each one with its result.
-3. Record design changes in CONTEXT.md, an ADR in `docs/adr/`, or `docs/` in the same pull request.
+3. Enforce a design change in code or a test where one can hold it. Update CONTEXT.md if vocabulary changed. The repository keeps no decision records: put the reason and the rejected alternatives in the pull request body, for the design log (https://app.notion.com/p/433cfe47387d81bebfc1cd0cae5a3204).
 4. Before every commit, propose the message and let the user choose it. Add no trailers such as `Co-Authored-By`.
 5. Open the pull request from the template, with `Closes #<number>` as the first line of the body.
 

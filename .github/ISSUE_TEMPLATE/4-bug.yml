@@ -31,7 +31,7 @@ body:
     id: expected
     attributes:
       label: What was expected
-      description: The right result and where it is stated (docs, ADR, issue).
+      description: The right result and where it is stated (docs, design log, issue).
     validations:
       required: true
   - type: textarea
