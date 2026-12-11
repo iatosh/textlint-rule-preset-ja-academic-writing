@@ -8,10 +8,7 @@ import { RuleHelper } from "textlint-rule-helper";
 import type { Phrase } from "./schema";
 
 export function messageFor(phrase: Phrase, match: string): string {
-	const parts = [phrase.fixedMessage ?? `「${match}」は避ける表現です．`];
-	if (phrase.reason !== undefined) {
-		parts.push(phrase.reason);
-	}
+	const parts = [phrase.reason ?? `「${match}」は避ける表現です．`];
 	if (phrase.suggest !== undefined) {
 		parts.push(`言い換えの例: ${phrase.suggest}`);
 	}

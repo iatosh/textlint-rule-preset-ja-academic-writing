@@ -37,7 +37,6 @@ const norms: Norm[] = [
 const entry: BuiltinEntry = {
 	ruleName: "no-sample-phrase",
 	patterns: ["見本"],
-	fixedMessage: "見本の語です．",
 	reason: "理由4．",
 	suggest: undefined,
 	labelInMessage: undefined,
@@ -67,7 +66,7 @@ describe("renderDetectedTable", () => {
 
 	it("lists an entry of the built-in dictionary", () => {
 		expect(rendered).toContain(
-			"| `no-sample-phrase` | 見本の語です． | 理由4． | 無効（候補） | 辞書 |",
+			"| `no-sample-phrase` | 見本 | 理由4． | 無効（候補） | 辞書 |",
 		);
 	});
 });

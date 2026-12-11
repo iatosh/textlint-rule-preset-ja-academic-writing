@@ -4,7 +4,6 @@ import { createDictionaryRule } from "../../src/dictionary/rule";
 const tester = new TextLintTester();
 
 const entry = {
-	fixedMessage: "見本のメッセージ．",
 	reason: "見本の理由．",
 	suggest: undefined,
 	labelInMessage: undefined,
@@ -25,8 +24,8 @@ tester.run(
 			{
 				text: "これは見本である．見本を示す．",
 				errors: [
-					{ message: "見本のメッセージ． 見本の理由．", range: [3, 5] },
-					{ message: "見本のメッセージ． 見本の理由．", range: [9, 11] },
+					{ message: "見本の理由．", range: [3, 5] },
+					{ message: "見本の理由．", range: [9, 11] },
 				],
 			},
 			{
@@ -62,9 +61,7 @@ tester.run(
 		invalid: [
 			{
 				text: "見本を示す．",
-				errors: [
-					{ message: "見本のメッセージ． 見本の理由． 言い換えの例: 実例" },
-				],
+				errors: [{ message: "見本の理由． 言い換えの例: 実例" }],
 			},
 		],
 	},
