@@ -7,7 +7,7 @@ Closes #
 <!-- Commands run and their result. -->
 
 - [ ] Only what the issue asks for; anything else went into a new issue
-- [ ] Design changes are recorded in CONTEXT.md, an ADR, or docs/
+- [ ] Design changes are enforced by code or a test where possible; their reason and rejected alternatives are written below for the design log
 
 ## Deviations (optional)
 <!-- Differences from the issue: scope added or dropped, decisions made while implementing. Delete if none. -->

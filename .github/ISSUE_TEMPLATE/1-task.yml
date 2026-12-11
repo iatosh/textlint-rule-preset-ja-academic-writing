@@ -30,4 +30,4 @@ body:
     id: design
     attributes:
       label: Design references
-      description: Full links to docs on main (CONTEXT.md, ADRs). Plain text such as "ADR-0002" is not linked.
+      description: Full links: files on main (CONTEXT.md), or pages of the design log.

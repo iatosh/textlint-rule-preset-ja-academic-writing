@@ -27,8 +27,8 @@ body:
     attributes:
       label: Record the answer in
       options:
-        - docs/adr (new ADR)
+        - Design log (outside the repository)
         - CONTEXT.md
-        - docs/
+        - Code or a test that enforces it
     validations:
       required: true
