@@ -1,7 +1,7 @@
-import { join } from "node:path";
 import type { TextlintRuleModule } from "@textlint/types";
+import { builtinEntries } from "./dictionary/builtin";
 import { createDictionaryRule } from "./dictionary/rule";
-import { type EntryDefault, loadBuiltinDictionary } from "./dictionary/schema";
+import type { EntryDefault } from "./dictionary/schema";
 import userDictionary from "./rules/user-dictionary";
 
 function presetConfigFor(entryDefault: EntryDefault) {
@@ -18,9 +18,7 @@ const rulesConfig: Record<string, unknown> = {
 	"user-dictionary": { severity: "warning" },
 };
 
-for (const entry of loadBuiltinDictionary(
-	join(__dirname, "..", "dict", "phrases.yml"),
-)) {
+for (const entry of builtinEntries) {
 	rules[entry.ruleName] = createDictionaryRule(entry);
 	rulesConfig[entry.ruleName] = presetConfigFor(entry.default);
 }
