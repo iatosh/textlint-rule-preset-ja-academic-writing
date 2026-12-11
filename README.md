@@ -46,6 +46,86 @@
 | `connective-matches-logic` | 接続詞を前後の論理に合わせる | 逆接でないところに「しかし」があると，読み手は存在しない対立を探します． | 検出なし |  |
 <!-- norms:end -->
 
+## 使い方
+
+```json
+{
+  "rules": {
+    "preset-ja-academic-writing": true
+  }
+}
+```
+
+規範は1つずつが textlint のルールで，ルール名が規範のIDである．有効・無効と severity は，textlint の標準の設定で変える．
+
+```json
+{
+  "rules": {
+    "preset-ja-academic-writing": {
+      "no-vague-recent-years": false,
+      "no-colloquial-intensifier": { "severity": "warning" },
+      "no-koto-ga-dekiru": { "severity": "warning" }
+    }
+  }
+}
+```
+
+設定を書くときは，textlint の次の2つの動作に注意する．
+
+- 既定で無効の規範（候補）は，`true` では有効にならない．textlint は `true` を「プリセットの既定を使う」と読むためである．上の `no-koto-ga-dekiru` のように，severity を持つ設定を書く．
+- ある規範にオプションを書くと，プリセットの既定の severity は引き継がれず，`error` になる．`warning` のままにするには，オプションに `"severity": "warning"` を書く．
+
+## 辞書
+
+特定の言い回しを避けるという規範は，辞書（YAML）の項目である．組み込みの辞書は [dict/phrases.yml](dict/phrases.yml) にあり，項目ごとに1つのルールになる．
+
+### 自分の辞書を足す
+
+`user-dictionary` に辞書ファイルのパスを渡す．パスは textlint の設定ファイルがあるディレクトリから解決する．
+
+```json
+{
+  "rules": {
+    "preset-ja-academic-writing": {
+      "user-dictionary": {
+        "dictPaths": ["./my-dict.yml"],
+        "severity": "warning"
+      }
+    }
+  }
+}
+```
+
+必須なのはパターンだけで，語を1行書けば1項目になる．
+
+```yaml
+# my-dict.yml
+- 大幅に
+- /いろいろ|色々/
+
+- id: my-kanari
+  patterns: ["かなり"]
+  message: 「かなり」は程度が伝わりません．
+  reason: 読み手によって受け取る大きさが変わります．
+  suggest: 約2倍
+```
+
+| 欄 | 内容 | 省略したとき |
+|---|---|---|
+| `patterns` | 文字列，または `/正規表現/` の形の文字列の一覧（[regexp-string-matcher](https://github.com/textlint/regexp-string-matcher) の書式） | 省略できない |
+| `message` | 書き手に見せる文 | 一致した語から作る（「大幅に」は避ける表現です．） |
+| `reason` | 避ける理由．メッセージの後ろに付く | 付かない |
+| `suggest` | 言い換えの例．メッセージに出すだけで，自動修正はしない | 付かない |
+| `id` | 項目の目印．メッセージの末尾に `[id]` と付く | 付かない |
+
+自分の辞書の項目は，全体で1つの severity を共有する．textlint が severity をルール単位で決めるためである．項目を1つだけ止めるには，辞書からその行を消す．
+
+コード，リンクの文字列，画像の代替文，引用の中は報告しない．表記ゆれの統一のように置き換え先が決まるものは，このプリセットの横に [textlint-rule-prh](https://github.com/textlint-rule/textlint-rule-prh) を足して扱える．
+
+### 組み込みの辞書の形式
+
+組み込みの項目は，`suggest` を除く全部の欄と，既定を表す `default`（`error`，`warning`，`off`）が必須である．`off` の項目は候補で，プリセットに含まれるが既定では無効である．
+
 ## 開発
 
 [CONTRIBUTING.md](CONTRIBUTING.md) を参照．

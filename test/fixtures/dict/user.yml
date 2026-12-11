@@ -1,0 +1,7 @@
+- 非常に
+- /様々|さまざま/
+- id: my-kihonteki
+  patterns: ["基本的に"]
+  message: 「基本的に」は例外の範囲が曖昧です．
+  reason: 何が例外なのかを書きます．
+  suggest: 3つの条件を除いて

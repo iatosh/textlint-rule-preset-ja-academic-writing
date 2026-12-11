@@ -1,0 +1,23 @@
+# 組み込みの辞書．1項目が1つの規範で，id がそのまま textlint のルール名になる．
+# 形式は README の「辞書の形式」を参照．
+# ここにあるのは仕組みを確かめるための少数の項目で，本体は別の作業で書く．
+
+- id: no-vague-recent-years
+  patterns: ["近年"]
+  message: 「近年」は時期が曖昧です．
+  reason: いつからの話なのかが読み手に伝わりません．
+  default: warning
+  suggest: 2020年以降
+
+- id: no-colloquial-intensifier
+  patterns: ["/とても|すごく/"]
+  message: 話し言葉の強調表現です．
+  reason: 程度が客観的に伝わりません．数値や比較で示します．
+  default: error
+
+- id: no-koto-ga-dekiru
+  patterns: ["/ことが(?:でき|出来)/"]
+  message: 「〜ことができる」は冗長になりがちです．
+  reason: 可能動詞で短く書けることが多いためです．
+  default: "off"
+  suggest: 測定できる
