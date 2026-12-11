@@ -85,6 +85,12 @@ describe("parseNorms", () => {
 		);
 	});
 
+	it("rejects a dependency 規範 that defaults to error", () => {
+		expect(() =>
+			parseNorms(one({ kind: "dependency", default: "error" }), "norms.yml"),
+		).toThrow("a dependency norm cannot default to error");
+	});
+
 	it.each(["title", "reason"])("requires %s", (field) => {
 		expect(() => parseNorms(one({ [field]: "" }), "norms.yml")).toThrow(
 			`"${field}" must be a non-empty string`,

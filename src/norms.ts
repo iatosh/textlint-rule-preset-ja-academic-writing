@@ -107,6 +107,11 @@ export function parseNorms(text: string, source: string): Norm[] {
 		) {
 			return fail(`"kind" must be one of ${NORM_KINDS.join(", ")}`);
 		}
+		if (kind === "dependency" && normDefault === "error") {
+			return fail(
+				`a dependency norm cannot default to error, because the parser can be wrong`,
+			);
+		}
 		return {
 			id,
 			title,
