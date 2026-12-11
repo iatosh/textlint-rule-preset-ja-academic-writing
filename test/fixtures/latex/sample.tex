@@ -1,0 +1,41 @@
+\documentclass{jsarticle}
+\usepackage{graphicx}
+% プリアンブルのコメントにある禁止語は報告されない．
+\title{見出しの中の禁止語}
+\begin{document}
+\maketitle
+
+\section{節の題にある禁止語}
+
+本文の1行目にある禁止語を検出する．
+同じ段落の2行目は，改行をはさんでも
+1つの文として続いている．% 行末のコメントにある禁止語
+
+数式 $x = \mathrm{禁止語}$ の中は対象にしない．
+参照 \ref{fig:禁止語} と引用 \cite{禁止語2020} のラベルも対象にしない．
+\textbf{強調の中の禁止語}は本文として扱う．
+
+\begin{equation}
+  y = ax + b \label{eq:禁止語}
+\end{equation}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{kinshigo.pdf}
+  \caption{図の説明にある禁止語}
+  \label{fig:禁止語}
+\end{figure}
+
+\begin{itemize}
+  \item 箇条書きにある禁止語
+  \item 2つ目の項目
+\end{itemize}
+
+\begin{verbatim}
+禁止語 in verbatim
+\end{verbatim}
+
+この文は長さの上限を超えるように書いた文であり，読点で区切りながら同じ調子の説明を続け，さらに条件を足し，例を挙げ，補足を加え，最後まで句点を打たずに進むので，文の長さを数える検出が報告するはずである．
+
+脚注\footnote{脚注の中の禁止語}も本文として扱う．
+\end{document}
