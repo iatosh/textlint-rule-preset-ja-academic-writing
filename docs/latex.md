@@ -1,6 +1,6 @@
 # LaTeX の原稿を検査する
 
-このプリセットは LaTeX の記法に固有の検出を持たない（[ADR 0001](adr/0001-static-layer-lives-in-preset.md)）．`.tex` の原稿は，利用者が [textlint-plugin-latex2e](https://github.com/textlint/textlint-plugin-latex2e) を入れて本文を取り出し，プリセットの検出にかける．
+このプリセットは LaTeX の記法に固有の検出を持たない．`.tex` の原稿は，利用者が [textlint-plugin-latex2e](https://github.com/textlint/textlint-plugin-latex2e) を入れて本文を取り出し，プリセットの検出にかける．
 
 ここに書いた内容は，`textlint-plugin-latex2e` 1.2.1 と textlint 15.8 で確かめたものである．確かめた項目は [test/latex.test.ts](../test/latex.test.ts) がテストとして持ち，プラグインの動作が変わると失敗する．
 
