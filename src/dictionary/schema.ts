@@ -62,11 +62,17 @@ function checkPattern(pattern: unknown, fail: (problem: string) => never) {
 	if (typeof pattern !== "string" || pattern === "") {
 		return fail("each pattern must be a non-empty string");
 	}
+	let matchesOfNothing: unknown[];
 	try {
-		matchPatterns("", [pattern]);
+		matchesOfNothing = matchPatterns("", [pattern]);
 	} catch (error) {
 		return fail(
 			`pattern ${JSON.stringify(pattern)} is not valid: ${(error as Error).message}`,
+		);
+	}
+	if (matchesOfNothing.length > 0) {
+		return fail(
+			`pattern ${JSON.stringify(pattern)} matches an empty string, so it would report at every character`,
 		);
 	}
 	return pattern;

@@ -109,6 +109,15 @@ describe("parseUserDictionary", () => {
 		).toThrow(`user.yml: entry 1: pattern "/(/" is not valid`);
 	});
 
+	it.each(["/x*/", "/(?:とても)?/"])(
+		"rejects the pattern %s, which matches an empty string",
+		(pattern) => {
+			expect(() => parseUserDictionary(dump([pattern]), "user.yml")).toThrow(
+				`user.yml: entry 1: pattern ${JSON.stringify(pattern)} matches an empty string`,
+			);
+		},
+	);
+
 	it("rejects an empty pattern list", () => {
 		expect(() => parseUserDictionary("- patterns: []", "user.yml")).toThrow(
 			`"patterns" must be a non-empty list`,
