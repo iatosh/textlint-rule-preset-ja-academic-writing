@@ -3,11 +3,7 @@ import { join } from "node:path";
 import { load } from "js-yaml";
 import { describe, expect, it } from "vitest";
 import preset from "../src/index";
-import {
-	loadNorms,
-	parseNorms,
-	replaceNormsTable,
-} from "../src/norms";
+import { loadNorms, parseNorms, replaceNormsTable } from "../src/norms";
 
 const root = join(__dirname, "..");
 const norms = loadNorms();
