@@ -19,11 +19,12 @@ describe("parseBuiltinDictionary", () => {
 	it("reads an entry with every field", () => {
 		expect(parseBuiltinDictionary(builtin, "builtin.yml")).toEqual([
 			{
-				id: "no-sample",
+				ruleName: "no-sample",
 				patterns: ["見本"],
-				message: "見本のメッセージ．",
+				fixedMessage: "見本のメッセージ．",
 				reason: "見本の理由．",
 				suggest: undefined,
+				labelInMessage: undefined,
 				default: "warning",
 			},
 		]);
@@ -66,18 +67,18 @@ describe("parseUserDictionary", () => {
 	it("reads a bare string as one entry", () => {
 		expect(parseUserDictionary("- 見本\n- /見本[一二]/", "user.yml")).toEqual([
 			{
-				id: undefined,
 				patterns: ["見本"],
-				message: undefined,
+				fixedMessage: undefined,
 				reason: undefined,
 				suggest: undefined,
+				labelInMessage: undefined,
 			},
 			{
-				id: undefined,
 				patterns: ["/見本[一二]/"],
-				message: undefined,
+				fixedMessage: undefined,
 				reason: undefined,
 				suggest: undefined,
+				labelInMessage: undefined,
 			},
 		]);
 	});

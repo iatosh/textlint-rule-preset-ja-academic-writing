@@ -5,21 +5,19 @@ import { load } from "js-yaml";
 export type Severity = "error" | "warning";
 export type EntryDefault = Severity | "off";
 
-/** One phrase to report, in the single shape the rules read. */
-export type DictionaryEntry = {
-	/** Rule name for a built-in entry; an optional label in a writer's dictionary. */
-	id: string | undefined;
+export type Phrase = {
 	patterns: string[];
-	/** Undefined in a writer's dictionary means: build the message from the match. */
-	message: string | undefined;
+	fixedMessage: string | undefined;
 	reason: string | undefined;
 	suggest: string | undefined;
+	labelInMessage: string | undefined;
 };
 
-export type BuiltinEntry = DictionaryEntry & {
-	id: string;
-	message: string;
+export type BuiltinEntry = Phrase & {
+	ruleName: string;
+	fixedMessage: string;
 	reason: string;
+	labelInMessage: undefined;
 	default: EntryDefault;
 };
 
@@ -74,12 +72,14 @@ function checkPattern(pattern: unknown, fail: (problem: string) => never) {
 	return pattern;
 }
 
-function parseEntries(text: string, source: string): unknown[] {
-	// An empty file, or one with only comments, is a dictionary with no entries.
-	const hasContent = text
+function hasOnlyBlankLinesAndComments(yaml: string): boolean {
+	return yaml
 		.split("\n")
-		.some((line) => line.trim() !== "" && !line.trimStart().startsWith("#"));
-	if (!hasContent) {
+		.every((line) => line.trim() === "" || line.trimStart().startsWith("#"));
+}
+
+function parseEntries(text: string, source: string): unknown[] {
+	if (hasOnlyBlankLinesAndComments(text)) {
 		return [];
 	}
 	let data: unknown;
@@ -97,13 +97,21 @@ function parseEntries(text: string, source: string): unknown[] {
 	return data;
 }
 
-function normalize(
+type FileEntry = {
+	id: string | undefined;
+	patterns: string[];
+	message: string | undefined;
+	reason: string | undefined;
+	suggest: string | undefined;
+};
+
+function readFileEntry(
 	raw: unknown,
 	index: number,
 	source: string,
 	allowedKeys: readonly string[],
 	allowBareString: boolean,
-): { entry: DictionaryEntry; raw: Record<string, unknown>; label: string } {
+): { entry: FileEntry; raw: Record<string, unknown>; label: string } {
 	const position = `entry ${index + 1}`;
 	if (typeof raw === "string") {
 		const fail = (problem: string): never => {
@@ -112,11 +120,10 @@ function normalize(
 		if (!allowBareString) {
 			fail("must be a mapping with id, patterns, message, reason, and default");
 		}
-		const pattern = checkPattern(raw, fail);
 		return {
 			entry: {
 				id: undefined,
-				patterns: [pattern],
+				patterns: [checkPattern(raw, fail)],
 				message: undefined,
 				reason: undefined,
 				suggest: undefined,
@@ -182,35 +189,33 @@ function rejectDuplicateIds(ids: (string | undefined)[], source: string): void {
 	});
 }
 
-/**
- * Parse a writer's dictionary. Only the pattern is required: a bare string is
- * one entry, and a mapping may add id, message, reason, and suggest.
- */
-export function parseUserDictionary(
-	text: string,
-	source: string,
-): DictionaryEntry[] {
+export function parseUserDictionary(text: string, source: string): Phrase[] {
 	const entries = parseEntries(text, source).map(
-		(raw, index) => normalize(raw, index, source, USER_KEYS, true).entry,
+		(raw, index) => readFileEntry(raw, index, source, USER_KEYS, true).entry,
 	);
 	rejectDuplicateIds(
 		entries.map((entry) => entry.id),
 		source,
 	);
-	return entries;
+	return entries.map((entry) => ({
+		patterns: entry.patterns,
+		fixedMessage: entry.message,
+		reason: entry.reason,
+		suggest: entry.suggest,
+		labelInMessage: entry.id,
+	}));
 }
 
-/** Parse the built-in dictionary, where every field but suggest is required. */
 export function parseBuiltinDictionary(
 	text: string,
 	source: string,
 ): BuiltinEntry[] {
 	const entries = parseEntries(text, source).map((raw, index) => {
-		const normalized = normalize(raw, index, source, BUILTIN_KEYS, false);
+		const read = readFileEntry(raw, index, source, BUILTIN_KEYS, false);
 		const fail = (problem: string): never => {
-			throw new DictionaryError(source, normalized.label, problem);
+			throw new DictionaryError(source, read.label, problem);
 		};
-		const { id, message, reason } = normalized.entry;
+		const { id, message, reason } = read.entry;
 		if (id === undefined) {
 			return fail(`"id" is required`);
 		}
@@ -220,20 +225,22 @@ export function parseBuiltinDictionary(
 		if (reason === undefined) {
 			return fail(`"reason" is required`);
 		}
-		const entryDefault = normalized.raw.default;
+		const entryDefault = read.raw.default;
 		if (typeof entryDefault !== "string" || !DEFAULTS.includes(entryDefault)) {
 			return fail(`"default" must be error, warning, or off`);
 		}
 		return {
-			...normalized.entry,
-			id,
-			message,
+			ruleName: id,
+			patterns: read.entry.patterns,
+			fixedMessage: message,
 			reason,
+			suggest: read.entry.suggest,
+			labelInMessage: undefined,
 			default: entryDefault as EntryDefault,
 		};
 	});
 	rejectDuplicateIds(
-		entries.map((entry) => entry.id),
+		entries.map((entry) => entry.ruleName),
 		source,
 	);
 	return entries;
@@ -251,7 +258,7 @@ function read(path: string): string {
 	}
 }
 
-export function loadUserDictionary(path: string): DictionaryEntry[] {
+export function loadUserDictionary(path: string): Phrase[] {
 	return parseUserDictionary(read(path), path);
 }
 

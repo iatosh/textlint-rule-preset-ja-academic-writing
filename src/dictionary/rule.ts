@@ -5,35 +5,29 @@ import type {
 	TextlintRuleReportHandler,
 } from "@textlint/types";
 import { RuleHelper } from "textlint-rule-helper";
-import type { DictionaryEntry } from "./schema";
+import type { Phrase } from "./schema";
 
-/**
- * The text a writer sees for one match: the entry's message (or one built from
- * the match), then its reason, a suggestion, and its label when it has them.
- */
-export function formatMessage(entry: DictionaryEntry, match: string): string {
-	const parts = [entry.message ?? `「${match}」は避ける表現です．`];
-	if (entry.reason !== undefined) {
-		parts.push(entry.reason);
+export function messageFor(phrase: Phrase, match: string): string {
+	const parts = [phrase.fixedMessage ?? `「${match}」は避ける表現です．`];
+	if (phrase.reason !== undefined) {
+		parts.push(phrase.reason);
 	}
-	if (entry.suggest !== undefined) {
-		parts.push(`言い換えの例: ${entry.suggest}`);
+	if (phrase.suggest !== undefined) {
+		parts.push(`言い換えの例: ${phrase.suggest}`);
+	}
+	if (phrase.labelInMessage !== undefined) {
+		parts.push(`[${phrase.labelInMessage}]`);
 	}
 	return parts.join(" ");
 }
 
-/**
- * Report every match of the entries in plain text. Code is never a Str node,
- * and text inside links, images, and block quotes is not the writer's prose.
- */
 export function createReporter(
 	context: Readonly<TextlintRuleContext>,
-	entries: readonly DictionaryEntry[],
-	label: (entry: DictionaryEntry) => string,
+	phrases: readonly Phrase[],
 ): TextlintRuleReportHandler {
 	const { Syntax, RuleError, report, getSource, locator } = context;
 	const helper = new RuleHelper(context);
-	const skipped = [
+	const notTheWritersProse = [
 		Syntax.Link,
 		Syntax.LinkReference,
 		Syntax.Image,
@@ -42,15 +36,15 @@ export function createReporter(
 	];
 	return {
 		[Syntax.Str](node) {
-			if (helper.isChildNode(node, skipped)) {
+			if (helper.isChildNode(node, notTheWritersProse)) {
 				return;
 			}
 			const text = getSource(node);
-			for (const entry of entries) {
-				for (const found of matchPatterns(text, entry.patterns)) {
+			for (const phrase of phrases) {
+				for (const found of matchPatterns(text, phrase.patterns)) {
 					report(
 						node,
-						new RuleError(formatMessage(entry, found.match) + label(entry), {
+						new RuleError(messageFor(phrase, found.match), {
 							padding: locator.range([found.startIndex, found.endIndex]),
 						}),
 					);
@@ -60,9 +54,6 @@ export function createReporter(
 	};
 }
 
-/** One built-in entry as one textlint rule, so it can be switched alone. */
-export function createDictionaryRule(
-	entry: DictionaryEntry,
-): TextlintRuleModule {
-	return (context) => createReporter(context, [entry], () => "");
+export function createDictionaryRule(phrase: Phrase): TextlintRuleModule {
+	return (context) => createReporter(context, [phrase]);
 }

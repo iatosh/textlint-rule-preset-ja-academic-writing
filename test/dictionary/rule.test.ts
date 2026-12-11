@@ -4,10 +4,10 @@ import { createDictionaryRule } from "../../src/dictionary/rule";
 const tester = new TextLintTester();
 
 const entry = {
-	id: "no-sample",
-	message: "見本のメッセージ．",
+	fixedMessage: "見本のメッセージ．",
 	reason: "見本の理由．",
 	suggest: undefined,
+	labelInMessage: undefined,
 };
 
 tester.run(
