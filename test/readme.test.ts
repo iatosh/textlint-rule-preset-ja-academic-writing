@@ -15,6 +15,7 @@ const norms: Norm[] = [
 	{
 		id: "has-rule",
 		title: "ルールがある規範",
+		message: undefined,
 		reason: "理由1．",
 		default: "warning",
 		kind: "structure",
@@ -22,6 +23,7 @@ const norms: Norm[] = [
 	{
 		id: "no-rule-yet",
 		title: "ルールがまだ無い規範",
+		message: undefined,
 		reason: "理由2．",
 		default: "off",
 		kind: "dependency",
@@ -29,6 +31,7 @@ const norms: Norm[] = [
 	{
 		id: "judged-in-context",
 		title: "文脈層が判定する規範",
+		message: undefined,
 		reason: "理由3．",
 		default: "none",
 	},
@@ -37,6 +40,7 @@ const norms: Norm[] = [
 const entry: BuiltinEntry = {
 	ruleName: "no-sample-phrase",
 	patterns: ["見本"],
+	message: undefined,
 	reason: "理由4．",
 	suggest: undefined,
 	labelInMessage: undefined,

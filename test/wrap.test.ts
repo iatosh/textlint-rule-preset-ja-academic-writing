@@ -8,6 +8,7 @@ import { wrapRule } from "../src/wrap";
 const norm: DetectedNorm = {
 	id: "no-example-word",
 	title: "見本の語を使わない",
+	message: undefined,
 	reason: "見本の理由です．",
 	default: "warning",
 	kind: "morphological",

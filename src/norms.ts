@@ -16,8 +16,18 @@ export type NormKind = (typeof NORM_KINDS)[number];
 type NormText = {
 	id: string;
 	title: string;
-	reason: string;
+	message: string | undefined;
+	reason: string | undefined;
 };
+
+export function reportText(text: {
+	message: string | undefined;
+	reason: string | undefined;
+}): string {
+	return [text.message, text.reason]
+		.filter((part) => part !== undefined)
+		.join(" ");
+}
 
 export type DetectedNorm = NormText & {
 	default: Exclude<NormDefault, "none">;
@@ -31,7 +41,14 @@ export type ContextOnlyNorm = NormText & {
 export type Norm = DetectedNorm | ContextOnlyNorm;
 
 const ID_PATTERN = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
-const KEYS: readonly string[] = ["id", "title", "reason", "default", "kind"];
+const KEYS: readonly string[] = [
+	"id",
+	"title",
+	"message",
+	"reason",
+	"default",
+	"kind",
+];
 
 export class NormsError extends Error {
 	constructor(source: string, entry: string, problem: string) {
@@ -86,7 +103,11 @@ export function parseNorms(text: string, source: string): Norm[] {
 		}
 		seen.add(id);
 		const title = text("title");
-		const reason = text("reason");
+		const message = raw.message === undefined ? undefined : text("message");
+		const reason = raw.reason === undefined ? undefined : text("reason");
+		if (message === undefined && reason === undefined) {
+			fail(`"message" or "reason" is required`);
+		}
 		const normDefault = raw.default;
 		if (
 			typeof normDefault !== "string" ||
@@ -99,7 +120,7 @@ export function parseNorms(text: string, source: string): Norm[] {
 			if (kind !== undefined) {
 				fail(`"kind" must be omitted when "default" is none`);
 			}
-			return { id, title, reason, default: "none" };
+			return { id, title, message, reason, default: "none" };
 		}
 		if (
 			typeof kind !== "string" ||
@@ -115,6 +136,7 @@ export function parseNorms(text: string, source: string): Norm[] {
 		return {
 			id,
 			title,
+			message,
 			reason,
 			default: normDefault as DetectedNorm["default"],
 			kind: kind as NormKind,
