@@ -20,6 +20,8 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 <!-- detected-norms:start -->
 | ID | 規範 | 理由 | 既定 | 検出の種類 |
 | --- | --- | --- | --- | --- |
+| `max-sentence-length` | 1文を長くしすぎない | 長い文は，主語と述語の対応を追うのが難しくなります． | warning | 回数と構造 |
+| `max-commas` | 1文に読点を打ちすぎない | 読点が多い文は，たいてい複数の内容を1文に詰め込んでいます． | warning | 回数と構造 |
 | `no-vague-time-words` | /近年\|最近\|昨今/ | 受け取る人によって，指す期間の長さが変わる言葉です． | warning | 辞書 |
 | `no-colloquial-intensifier` | /とても\|すごく/ | 程度が客観的に伝わりません．数値や比較で示します． | error | 辞書 |
 | `no-koto-ga-dekiru` | /ことが(?:でき\|出来)/ | 可能動詞で短く書けることが多いためです． | 無効（候補） | 辞書 |
@@ -74,6 +76,27 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 
 - 既定で無効の規範（候補）は，`true` では有効にならない．textlint は `true` を「プリセットの既定を使う」と読むためである．上の `no-koto-ga-dekiru` のように，severity を持つ設定を書く．
 - ある規範にオプションを書くと，プリセットの既定の severity は引き継がれず，`error` になる．`warning` のままにするには，オプションに `"severity": "warning"` を書く．
+
+### 閾値
+
+次の規範は，既存のルール（どちらも MIT License）で検出する．閾値はオプションで変えられる．
+
+| ID | オプション | 既定 | 使っているルール |
+| --- | --- | --- | --- |
+| `max-sentence-length` | `max`（1文の文字数の上限） | 100 | [textlint-rule-sentence-length](https://github.com/textlint-rule/textlint-rule-sentence-length) |
+| `max-commas` | `max`（1文の読点の数の上限） | 3 | [textlint-rule-max-ten](https://github.com/textlint-ja/textlint-rule-max-ten) |
+
+```json
+{
+  "rules": {
+    "preset-ja-academic-writing": {
+      "max-sentence-length": { "max": 80, "severity": "warning" }
+    }
+  }
+}
+```
+
+読点は「，」と「、」のどちらも数える．名詞に挟まれた読点（並列）は数えない．
 
 ## 辞書
 

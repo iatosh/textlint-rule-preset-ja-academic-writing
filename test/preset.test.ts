@@ -52,4 +52,36 @@ describe("preset", () => {
 			["no-colloquial-intensifier", 2],
 		]);
 	});
+
+	const reportsOf = async (ruleId: string, text: string) =>
+		(await lintWithPreset(text)).messages
+			.filter((message) => message.ruleId === ruleId)
+			.map((message) => [message.message, message.severity]);
+
+	it("allows a sentence of 100 characters and reports one of 101", async () => {
+		const sentence = (length: number) => `${"あ".repeat(length - 1)}．`;
+		expect(await reportsOf("max-sentence-length", sentence(100))).toEqual([]);
+		expect(await reportsOf("max-sentence-length", sentence(101))).toEqual([
+			[
+				"101文字あります（上限100文字）． 長い文は，主語と述語の対応を追うのが難しくなります．",
+				1,
+			],
+		]);
+	});
+
+	it.each([
+		["，", "．"],
+		["、", "。"],
+	])(
+		"allows three %s in a sentence and reports a fourth",
+		async (comma, period) => {
+			const clauses = ["走ると", "歩くと", "止まると", "休むと", "眠る"];
+			const sentence = (commas: number) =>
+				`${clauses.slice(0, commas + 1).join(comma)}${period}`;
+			expect(await reportsOf("max-commas", sentence(3))).toEqual([]);
+			expect(await reportsOf("max-commas", sentence(4))).toEqual([
+				["読点が多い文は，たいてい複数の内容を1文に詰め込んでいます．", 1],
+			]);
+		},
+	);
 });
