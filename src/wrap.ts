@@ -3,7 +3,7 @@ import type {
 	TextlintRuleModule,
 	TextlintRuleReporter,
 } from "@textlint/types";
-import type { DetectedNorm } from "./norms";
+import { type DetectedNorm, reportText } from "./norms";
 
 type Reporter = TextlintRuleReporter;
 export type Fact = (originalMessage: string) => string;
@@ -51,10 +51,10 @@ export function wrapRule(
 	wrapping: Wrapping = {},
 ): TextlintRuleModule {
 	if (typeof rule === "function") {
-		return explain(rule, norm.reason, wrapping);
+		return explain(rule, reportText(norm), wrapping);
 	}
 	return {
-		linter: explain(rule.linter, norm.reason, wrapping),
-		fixer: explain(rule.fixer, norm.reason, wrapping),
+		linter: explain(rule.linter, reportText(norm), wrapping),
+		fixer: explain(rule.fixer, reportText(norm), wrapping),
 	};
 }

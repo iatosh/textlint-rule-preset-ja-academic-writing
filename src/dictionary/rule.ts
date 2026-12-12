@@ -5,10 +5,11 @@ import type {
 	TextlintRuleReportHandler,
 } from "@textlint/types";
 import { RuleHelper } from "textlint-rule-helper";
+import { reportText } from "../norms";
 import type { Phrase } from "./schema";
 
 export function messageFor(phrase: Phrase, match: string): string {
-	const parts = [phrase.reason ?? `「${match}」は避ける表現です．`];
+	const parts = [reportText(phrase) || `「${match}」は避ける表現です．`];
 	if (phrase.suggest !== undefined) {
 		parts.push(`言い換えの例: ${phrase.suggest}`);
 	}

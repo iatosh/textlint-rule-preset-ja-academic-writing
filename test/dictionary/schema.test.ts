@@ -1,5 +1,6 @@
 import { dump } from "js-yaml";
 import { describe, expect, it } from "vitest";
+import { messageFor } from "../../src/dictionary/rule";
 import {
 	parseBuiltinDictionary,
 	parseUserDictionary,
@@ -123,5 +124,27 @@ describe("parseUserDictionary", () => {
 		expect(() => parseUserDictionary("patterns: 見本", "user.yml")).toThrow(
 			"user.yml: file: must be a list of entries",
 		);
+	});
+});
+
+describe("messageFor", () => {
+	const phrase = {
+		patterns: ["見本"],
+		message: undefined,
+		reason: undefined,
+		suggest: undefined,
+		labelInMessage: undefined,
+	};
+
+	it.each([
+		[{ message: "見本は避けましょう．" }, "見本は避けましょう．"],
+		[{ reason: "見本の理由．" }, "見本の理由．"],
+		[
+			{ message: "見本は避けましょう．", reason: "見本の理由．" },
+			"見本は避けましょう． 見本の理由．",
+		],
+		[{}, "「見本」は避ける表現です．"],
+	])("builds the report from %j", (fields, expected) => {
+		expect(messageFor({ ...phrase, ...fields }, "見本")).toBe(expected);
 	});
 });

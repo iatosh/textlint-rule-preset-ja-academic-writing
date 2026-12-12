@@ -18,13 +18,18 @@
 IDがそのまま textlint のルール名になる．「無効（候補）」は既定では報告せず，文脈を読んで判定する利用者（添削スキルなど）が有効にする．
 
 <!-- detected-norms:start -->
-| ID | 規範 | 理由 | 既定 | 検出の種類 |
+| ID | 規範 | メッセージ | 既定 | 検出の種類 |
 | --- | --- | --- | --- | --- |
+| `no-desu-masu` | です・ます調を使わない | です・ます調です．だ・である調で書きましょう． | warning | 形態素 |
+| `no-dropping-ra` | ら抜き言葉を使わない | ら抜き言葉は避けましょう． | warning | 形態素 |
+| `no-doubled-conjunctive-ga` | 1文に逆接の「が」を2回使わない | 逆接が2回続くと，どちらを言いたいのかが読み取りにくくなります． | warning | 形態素 |
+| `no-doubled-conjunction` | 同じ接続詞を続けて使わない | 同じ接続詞が続くと，文と文の関係の違いが読み取れません． | warning | 形態素 |
 | `max-sentence-length` | 1文を長くしすぎない | 長い文は，主語と述語の対応を追うのが難しくなります． | warning | 回数と構造 |
 | `max-commas` | 1文に読点を打ちすぎない | 読点が多い文は，たいてい複数の内容を1文に詰め込んでいます． | warning | 回数と構造 |
 | `no-vague-time-words` | /近年\|最近\|昨今/ | 受け取る人によって，指す期間の長さが変わる言葉です． | warning | 辞書 |
 | `no-colloquial-intensifier` | /とても\|すごく/ | 程度が客観的に伝わりません．数値や比較で示します． | error | 辞書 |
 | `no-koto-ga-dekiru` | /ことが(?:でき\|出来)/ | 可能動詞で短く書けることが多いためです． | 無効（候補） | 辞書 |
+| `no-double-negative` | /(?<![少危切])な(?:く(?:は\|も)\|いでも\|いものでは\|いことは\|いわけでは)な[いかく]/,/ないとは(?:言い切れ\|いいきれ\|言え\|いえ\|限ら\|かぎら)な[いかく]/ | 否定を2つ重ねると，読み手は肯定に直してから読むことになります． | warning | 辞書 |
 <!-- detected-norms:end -->
 
 ### このプリセットが検出しない規範
@@ -98,6 +103,14 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 
 読点は「，」と「、」のどちらも数える．名詞に挟まれた読点（並列）は数えない．
 
+次の規範も，既存のルール（いずれも MIT License）で検出する．
+
+| ID | 使っているルール |
+| --- | --- |
+| `no-dropping-ra` | [textlint-rule-no-dropping-the-ra](https://github.com/textlint-ja/textlint-rule-no-dropping-the-ra) |
+| `no-doubled-conjunctive-ga` | [textlint-rule-no-doubled-conjunctive-particle-ga](https://github.com/textlint-ja/textlint-rule-no-doubled-conjunctive-particle-ga) |
+| `no-doubled-conjunction` | [textlint-rule-no-doubled-conjunction](https://github.com/textlint-ja/textlint-rule-no-doubled-conjunction) |
+
 ## 辞書
 
 特定の言い回しを避けるという規範は，辞書（YAML）の項目である．組み込みの辞書は [dict/phrases.yml](dict/phrases.yml) にあり，項目ごとに1つのルールになる．
@@ -135,9 +148,12 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 | 欄 | 内容 | 省略したとき |
 |---|---|---|
 | `patterns` | 文字列，または `/正規表現/` の形の文字列の一覧（[regexp-string-matcher](https://github.com/textlint/regexp-string-matcher) の書式） | 省略できない |
-| `reason` | 避ける理由．これがメッセージになる | 一致した語から作る（「大幅に」は避ける表現です．） |
-| `suggest` | 言い換えの例．理由の後ろに出すだけで，自動修正はしない | 付かない |
+| `message` | 書き手に見せる文．どうするかを言う | 付かない |
+| `reason` | 避ける理由．`message` の後ろに付く | 付かない |
+| `suggest` | 言い換えの例．後ろに出すだけで，自動修正はしない | 付かない |
 | `id` | 項目の目印．メッセージの末尾に `[id]` と付く | 付かない |
+
+`message` と `reason` は，片方だけ書けばそれが，両方書けば `message`，`reason` の順に出る．どちらも書かないと，一致した語から文を作る（「大幅に」は避ける表現です．）．
 
 自分の辞書の項目は，全体で1つの severity を共有する．textlint が severity をルール単位で決めるためである．項目を1つだけ止めるには，辞書からその行を消す．
 
@@ -145,7 +161,7 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 
 ### 組み込みの辞書の形式
 
-組み込みの項目は，`suggest` を除く全部の欄と，既定を表す `default`（`error`，`warning`，`off`）が必須である．`off` の項目は候補で，プリセットに含まれるが既定では無効である．
+組み込みの項目は，`id`，`patterns`，`message` と `reason` の少なくとも片方，それに既定を表す `default`（`error`，`warning`，`off`）が必須である．`off` の項目は候補で，プリセットに含まれるが既定では無効である．
 
 ## 開発
 

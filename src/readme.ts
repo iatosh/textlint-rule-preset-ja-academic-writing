@@ -1,5 +1,11 @@
 import type { BuiltinEntry, EntryDefault } from "./dictionary/schema";
-import type { ContextOnlyNorm, DetectedNorm, Norm, NormKind } from "./norms";
+import {
+	type ContextOnlyNorm,
+	type DetectedNorm,
+	type Norm,
+	type NormKind,
+	reportText,
+} from "./norms";
 
 const DEFAULT_LABELS: Record<EntryDefault, string> = {
 	error: "error",
@@ -35,7 +41,7 @@ export function renderDetectedTable(
 		.map((norm) => [
 			`\`${norm.id}\``,
 			norm.title,
-			norm.reason,
+			reportText(norm),
 			DEFAULT_LABELS[norm.default],
 			KIND_LABELS[norm.kind],
 		]);
@@ -44,12 +50,12 @@ export function renderDetectedTable(
 		.map((entry) => [
 			`\`${entry.ruleName}\``,
 			entry.patterns.join().replaceAll("|", "\\|"),
-			entry.reason,
+			reportText(entry),
 			DEFAULT_LABELS[entry.default],
 			DICTIONARY_LABEL,
 		]);
 	return table(
-		["ID", "規範", "理由", "既定", "検出の種類"],
+		["ID", "規範", "メッセージ", "既定", "検出の種類"],
 		[...fromTheList, ...fromTheDictionary],
 	);
 }
@@ -59,7 +65,7 @@ export function renderContextOnlyTable(norms: readonly Norm[]): string {
 		["ID", "規範", "理由"],
 		norms
 			.filter((norm): norm is ContextOnlyNorm => norm.default === "none")
-			.map((norm) => [`\`${norm.id}\``, norm.title, norm.reason]),
+			.map((norm) => [`\`${norm.id}\``, norm.title, reportText(norm)]),
 	);
 }
 
