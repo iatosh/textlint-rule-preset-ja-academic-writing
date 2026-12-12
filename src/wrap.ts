@@ -7,6 +7,10 @@ import type { DetectedNorm } from "./norms";
 
 type Reporter = TextlintRuleReporter;
 export type Fact = (originalMessage: string) => string;
+export type Wrapping = {
+	fact?: Fact;
+	defaults?: Record<string, unknown>;
+};
 
 function withReason(
 	context: TextlintRuleContext,
@@ -32,22 +36,25 @@ function withReason(
 function explain(
 	reporter: Reporter,
 	reason: string,
-	fact: Fact | undefined,
+	{ fact, defaults }: Wrapping,
 ): Reporter {
 	return (context, options) =>
-		reporter(withReason(context as TextlintRuleContext, reason, fact), options);
+		reporter(withReason(context as TextlintRuleContext, reason, fact), {
+			...defaults,
+			...options,
+		});
 }
 
 export function wrapRule(
 	rule: TextlintRuleModule,
 	norm: DetectedNorm,
-	fact?: Fact,
+	wrapping: Wrapping = {},
 ): TextlintRuleModule {
 	if (typeof rule === "function") {
-		return explain(rule, norm.reason, fact);
+		return explain(rule, norm.reason, wrapping);
 	}
 	return {
-		linter: explain(rule.linter, norm.reason, fact),
-		fixer: explain(rule.fixer, norm.reason, fact),
+		linter: explain(rule.linter, norm.reason, wrapping),
+		fixer: explain(rule.fixer, norm.reason, wrapping),
 	};
 }

@@ -1,7 +1,7 @@
 import type { TextlintRuleModule, TextlintRuleReporter } from "@textlint/types";
 import maxTen from "textlint-rule-max-ten";
 import sentenceLength from "textlint-rule-sentence-length";
-import type { Fact } from "../wrap";
+import type { Fact, Wrapping } from "../wrap";
 
 const PERIODS = ["．", "。"];
 
@@ -27,13 +27,19 @@ const sentenceLengthFact: Fact = (originalMessage) => {
 	const [, length, max] =
 		/length\((\d+).*maximum sentence length of (\d+)/.exec(originalMessage) ??
 		[];
-	return `${length}文字あります（上限${max}文字）．`;
+	return length === undefined
+		? originalMessage
+		: `${length}文字あります（上限${max}文字）．`;
 };
 
 export const existingRules: Record<
 	string,
-	{ rule: TextlintRuleModule; fact?: Fact }
+	Wrapping & { rule: TextlintRuleModule }
 > = {
-	"max-sentence-length": { rule: sentenceLength, fact: sentenceLengthFact },
-	"max-commas": { rule: maxCommas },
+	"max-sentence-length": {
+		rule: sentenceLength,
+		fact: sentenceLengthFact,
+		defaults: { max: 100 },
+	},
+	"max-commas": { rule: maxCommas, defaults: { max: 3 } },
 };

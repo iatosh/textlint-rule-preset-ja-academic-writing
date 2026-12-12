@@ -76,6 +76,22 @@ describe("wrapRule", () => {
 		expect(result.messages[0]?.fix?.text).toBe("実物");
 	});
 
+	it("uses its defaults for the options the writer leaves out", async () => {
+		const wrapped = wrapRule(reportWord, norm, {
+			defaults: { replacement: "既定" },
+		});
+		const onlySeverity = await kernel.lintText(
+			text,
+			run(wrapped, { severity: "error" }),
+		);
+		const overridden = await kernel.lintText(
+			text,
+			run(wrapped, { replacement: "実物" }),
+		);
+		expect(onlySeverity.messages[0]?.fix?.text).toBe("既定");
+		expect(overridden.messages[0]?.fix?.text).toBe("実物");
+	});
+
 	it("keeps the fix of a rule exported as a linter and a fixer", async () => {
 		const fixable = { linter: reportWord, fixer: reportWord };
 		const result = await kernel.fixText(
