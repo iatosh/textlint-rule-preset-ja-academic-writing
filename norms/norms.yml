@@ -40,6 +40,12 @@
   default: warning
   kind: morphological
 
+- id: no-double-negative
+  title: 二重否定を使わない
+  reason: 否定を2つ重ねると，読み手は肯定に直してから読むことになります．
+  default: warning
+  kind: morphological
+
 - id: no-dropping-ra
   title: ら抜き言葉を使わない
   message: ら抜き言葉は避けましょう．

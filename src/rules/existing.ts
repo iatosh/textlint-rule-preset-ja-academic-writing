@@ -6,6 +6,7 @@ import noDroppingRa from "textlint-rule-no-dropping-the-ra";
 import sentenceLength from "textlint-rule-sentence-length";
 import type { Fact, Wrapping } from "../wrap";
 import noDesuMasu from "./no-desu-masu";
+import noDoubleNegative from "./no-double-negative";
 
 const PERIODS = ["．", "。"];
 
@@ -47,6 +48,7 @@ export const existingRules: Record<
 	},
 	"max-commas": { rule: maxCommas, defaults: { max: 3 } },
 	"no-desu-masu": { rule: noDesuMasu },
+	"no-double-negative": { rule: noDoubleNegative },
 	"no-dropping-ra": { rule: noDroppingRa },
 	"no-doubled-conjunctive-ga": { rule: noDoubledConjunctiveGa },
 	"no-doubled-conjunction": { rule: noDoubledConjunction },
