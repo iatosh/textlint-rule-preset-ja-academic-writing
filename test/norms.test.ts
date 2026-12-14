@@ -106,8 +106,6 @@ describe("norms/norms.yml", () => {
 });
 
 const DETECTIONS_WITHOUT_A_RULE_YET = [
-	"no-renyo-chushi",
-	"no-passive-voice",
 	"punctuation-width",
 	"no-two-topic-clauses",
 	"subject-predicate-distance",
