@@ -320,6 +320,12 @@ describe("consistent-comma-and-period", () => {
 		expect(message?.message).toBe("「。」ではなく「．」を使います．");
 	});
 
+	it("points at the mark after a character that takes two code units", async () => {
+		expect(
+			await ranges("😀精度は高く、速度も速い．", { style: "，．" }),
+		).toEqual([[7, 8]]);
+	});
+
 	it("fixes the marks and leaves code alone", async () => {
 		const rule = preset.rules[id];
 		if (rule === undefined) {

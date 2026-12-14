@@ -57,19 +57,21 @@ const reporter: TextlintRuleReporter = (context, options) => {
 				return;
 			}
 			const text = getSource(node);
-			[...text].forEach((character, index) => {
+			// Indexes are UTF-16 offsets, as textlint ranges are.
+			for (let index = 0; index < text.length; index += 1) {
+				const character = text.charAt(index);
 				const insideNumber =
-					BETWEEN_DIGITS.test(text[index - 1] ?? "") &&
-					BETWEEN_DIGITS.test(text[index + 1] ?? "");
+					BETWEEN_DIGITS.test(text.charAt(index - 1)) &&
+					BETWEEN_DIGITS.test(text.charAt(index + 1));
 				if (insideNumber) {
-					return;
+					continue;
 				}
 				if (COMMAS.includes(character)) {
 					commas.push({ node, index, character });
 				} else if (PERIODS.includes(character)) {
 					periods.push({ node, index, character });
 				}
-			});
+			}
 		},
 		[Syntax.DocumentExit]() {
 			const [comma, period] =
