@@ -85,13 +85,13 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 
 ### 閾値
 
-次の規範は，既存のルール（どちらも MIT License）で検出する．閾値はオプションで変えられる．
+次の規範は，閾値をオプションで変えられる．使っている既存のルールは，どれも MIT License である．
 
 | ID | オプション | 既定 | 使っているルール |
 | --- | --- | --- | --- |
 | `max-sentence-length` | `max`（1文の文字数の上限） | 100 | [textlint-rule-sentence-length](https://github.com/textlint-rule/textlint-rule-sentence-length) |
 | `max-commas` | `max`（1文の読点の数の上限） | 3 | [textlint-rule-max-ten](https://github.com/textlint-ja/textlint-rule-max-ten) |
-| `max-consecutive-no` | `max`（続けてよい「の」の数） | 2 | このプリセットのルール |
+| `no-consecutive-joshi` | `maxNo`（続けてよい「の」の数） | 2 | [textlint-rule-no-doubled-joshi](https://github.com/textlint-ja/textlint-rule-no-doubled-joshi)（「の」以外），このプリセットのルール（「の」） |
 
 ```json
 {
@@ -103,7 +103,7 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 }
 ```
 
-読点は「，」と「、」のどちらも数える．名詞に挟まれた読点（並列）は数えない．
+読点は「，」と「、」のどちらも数える．名詞に挟まれた読点（並列）は数えない．`no-consecutive-joshi` は，並列の「も」を報告しない．
 
 次の規範も，既存のルール（いずれも MIT License）で検出する．
 
