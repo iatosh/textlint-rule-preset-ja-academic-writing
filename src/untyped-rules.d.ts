@@ -32,3 +32,10 @@ declare module "textlint-rule-no-doubled-conjunction" {
 	const rule: TextlintRuleModule;
 	export default rule;
 }
+
+declare module "textlint-rule-no-doubled-joshi" {
+	import type { TextlintRuleReporter } from "@textlint/types";
+
+	const rule: TextlintRuleReporter;
+	export default rule;
+}

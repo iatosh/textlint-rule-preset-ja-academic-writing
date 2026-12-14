@@ -20,6 +20,7 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 <!-- detected-norms:start -->
 | ID | 規範 | メッセージ | 既定 | 検出の種類 |
 | --- | --- | --- | --- | --- |
+| `no-consecutive-joshi` | 同じ助詞を続けない（「の」は3回から） | 助詞が重なると，語と語の関係を読み違えやすくなります． | warning | 形態素 |
 | `no-desu-masu` | です・ます調を使わない | です・ます調です．だ・である調で書きましょう． | warning | 形態素 |
 | `no-double-negative` | 二重否定を使わない | 否定を2つ重ねると，読み手は肯定に直してから読むことになります． | warning | 形態素 |
 | `no-dropping-ra` | ら抜き言葉を使わない | ら抜き言葉は避けましょう． | warning | 形態素 |
@@ -90,6 +91,7 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 | --- | --- | --- | --- |
 | `max-sentence-length` | `max`（1文の文字数の上限） | 100 | [textlint-rule-sentence-length](https://github.com/textlint-rule/textlint-rule-sentence-length) |
 | `max-commas` | `max`（1文の読点の数の上限） | 3 | [textlint-rule-max-ten](https://github.com/textlint-ja/textlint-rule-max-ten) |
+| `max-consecutive-no` | `max`（続けてよい「の」の数） | 2 | このプリセットのルール |
 
 ```json
 {

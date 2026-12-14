@@ -28,8 +28,8 @@
   default: "off"
   kind: morphological
 
-- id: no-doubled-joshi
-  title: 1文の中で同じ助詞を繰り返さない
+- id: no-consecutive-joshi
+  title: 同じ助詞を続けない（「の」は3回から）
   reason: 助詞が重なると，語と語の関係を読み違えやすくなります．
   default: warning
   kind: morphological
