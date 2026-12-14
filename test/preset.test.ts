@@ -43,7 +43,7 @@ describe("preset", () => {
 
 	it("reports with each entry's default severity", async () => {
 		const result = await lintWithPreset(
-			"近年，とても精度が高い手法が提案された．測定することができる．",
+			"近年，とても精度の高い手法が提案された．測定することができる．",
 		);
 		expect(
 			result.messages.map((message) => [message.ruleId, message.severity]),
