@@ -28,6 +28,7 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 | `no-doubled-conjunction` | 同じ接続詞を続けて使わない | 同じ接続詞が続くと，文と文の関係の違いが読み取れません． | warning | 形態素 |
 | `max-sentence-length` | 1文を長くしすぎない | 長い文は，主語と述語の対応を追うのが難しくなります． | warning | 回数と構造 |
 | `max-commas` | 1文に読点を打ちすぎない | 読点が多い文は，たいてい複数の内容を1文に詰め込んでいます． | warning | 回数と構造 |
+| `consistent-comma-and-period` | 句読点の種類を文書の中でそろえる | 句読点の種類をそろえましょう． | error | 約物 |
 | `no-vague-time-words` | /近年\|最近\|昨今/ | 受け取る人によって，指す期間の長さが変わる言葉です． | warning | 辞書 |
 | `no-colloquial-intensifier` | /とても\|すごく/ | 程度が客観的に伝わりません．数値や比較で示します． | error | 辞書 |
 | `no-koto-ga-dekiru` | /ことが(?:でき\|出来)/ | 可能動詞で短く書けることが多いためです． | 無効（候補） | 辞書 |
@@ -112,6 +113,22 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 | `no-dropping-ra` | [textlint-rule-no-dropping-the-ra](https://github.com/textlint-ja/textlint-rule-no-dropping-the-ra) |
 | `no-doubled-conjunctive-ga` | [textlint-rule-no-doubled-conjunctive-particle-ga](https://github.com/textlint-ja/textlint-rule-no-doubled-conjunctive-particle-ga) |
 | `no-doubled-conjunction` | [textlint-rule-no-doubled-conjunction](https://github.com/textlint-ja/textlint-rule-no-doubled-conjunction) |
+
+### 句読点の種類
+
+`consistent-comma-and-period` は，句読点の種類を `style` で決める．使える値は `"，．"`，`"、。"`，`"，。"` である．
+
+```json
+{
+  "rules": {
+    "preset-ja-academic-writing": {
+      "consistent-comma-and-period": { "style": "，．" }
+    }
+  }
+}
+```
+
+`style` を書かないと，文書の中で多く使われているほうに合わせ，少ないほうを報告する．同じ数のときは，先に出たほうに合わせる．`textlint --fix` で置き換えられる．数字に挟まれたもの（１，０００）と，コード，リンク，引用の中は見ない．
 
 ## 辞書
 

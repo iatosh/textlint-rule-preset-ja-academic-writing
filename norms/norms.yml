@@ -88,7 +88,7 @@
 
 - id: consistent-comma-and-period
   title: 句読点の種類を文書の中でそろえる
-  reason: 「，．」と「、。」が混ざると，推敲していない文書に見えます．
+  message: 句読点の種類をそろえましょう．
   default: error
   kind: punctuation
 

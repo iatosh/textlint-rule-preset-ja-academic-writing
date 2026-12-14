@@ -9,6 +9,7 @@ type Reporter = TextlintRuleReporter;
 export type Fact = (originalMessage: string) => string;
 export type Wrapping = {
 	fact?: Fact;
+	factOnly?: boolean;
 	defaults?: Record<string, unknown>;
 };
 
@@ -22,8 +23,9 @@ function withReason(
 			Object.create(Object.getPrototypeOf(error)),
 			error,
 			{
-				message:
-					fact === undefined ? reason : `${fact(error.message)} ${reason}`,
+				message: [fact?.(error.message), reason]
+					.filter((part) => part)
+					.join(" "),
 			},
 		);
 		context.report(node, explained, ...rest);
@@ -36,10 +38,11 @@ function withReason(
 function explain(
 	reporter: Reporter,
 	reason: string,
-	{ fact, defaults }: Wrapping,
+	{ fact, factOnly, defaults }: Wrapping,
 ): Reporter {
+	const text = factOnly ? "" : reason;
 	return (context, options) =>
-		reporter(withReason(context as TextlintRuleContext, reason, fact), {
+		reporter(withReason(context as TextlintRuleContext, text, fact), {
 			...defaults,
 			...options,
 		});
