@@ -4,6 +4,7 @@
   "private": true,
   "description": "日本語の学術文向けの textlint ルールプリセット",
   "author": "Satoshi Imamura",
+  "license": "MIT",
   "type": "commonjs",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
