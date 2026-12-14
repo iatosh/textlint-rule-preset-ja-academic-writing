@@ -10,6 +10,8 @@ import consistentCommaAndPeriod from "./consistent-comma-and-period";
 import maxConsecutiveNo from "./max-consecutive-no";
 import noDesuMasu from "./no-desu-masu";
 import noDoubleNegative from "./no-double-negative";
+import noPassiveVoice from "./no-passive-voice";
+import noRenyoChushi from "./no-renyo-chushi";
 
 const PERIODS = ["．", "。"];
 
@@ -81,6 +83,8 @@ export const existingRules: Record<
 		},
 		factOnly: true,
 	},
+	"no-renyo-chushi": { rule: noRenyoChushi },
+	"no-passive-voice": { rule: noPassiveVoice },
 	"no-desu-masu": { rule: noDesuMasu },
 	"no-double-negative": { rule: noDoubleNegative },
 	"no-dropping-ra": { rule: noDroppingRa },

@@ -24,8 +24,8 @@
 
 - id: no-passive-voice
   title: 受動態をなるべく使わない
-  reason: 誰がその動作をしたのかが文から消えます．
-  default: "off"
+  message: 受動態は動作主がわかりにくくなります．能動態で書けないか確かめましょう．
+  default: warning
   kind: morphological
 
 - id: no-consecutive-joshi
