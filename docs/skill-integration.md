@@ -5,18 +5,17 @@
 ## スキルが使う設定
 
 ```bash
-node node_modules/textlint-rule-preset-ja-academic-writing/dist/skill.js > .textlintrc.json
+node node_modules/textlint-rule-preset-ja-academic-writing/dist/skill.js > <スキルの設定ファイル>
+textlint -c <スキルの設定ファイル> --format json <file>
 ```
 
-このリポジトリでは `npm run config:skill` が同じものを出力する．
+設定ファイルは，スキルのフォルダの中に書く．書き手の作業フォルダに書くと，書き手の `.textlintrc.json` を上書きしてしまう．
+
+このリポジトリでは `npm run --silent config:skill` が同じものを出力する．
 
 設定は，プリセットに，既定で無効（`off`）のルールを warning として足したものである．`off` のルールは，文脈を読まないと決まらない候補を報告する．スキルは，候補を1件ずつ読んで判定する．
 
 ## スキルが読む検出の結果
-
-```bash
-textlint --format json <file>
-```
 
 各指摘の `ruleId` は `ja-academic-writing/<規範または辞書の項目の id>` である．`severity` は 2 が error，1 が warning である．warning は，スキルが読んで，問題のないものを落とす．
 
@@ -26,7 +25,7 @@ textlint --format json <file>
 node node_modules/textlint-rule-preset-ja-academic-writing/dist/skill.js norms
 ```
 
-まだルールのない規範を，`id`，`title`，`reason` の一覧で出力する．次の2種類が入る．
+まだルールのない規範を，`id`，`title`，`message`，`reason` の一覧で出力する．`message` と `reason` は，どちらか一方だけのこともある．次の2種類が入る．
 
 - `default` が `none` の規範．検出を持たない．
 - 検出の種類は決まっているが，ルールがまだない規範（係り受けを見るものなど）．ルールが入ると，一覧から自動で外れる．
