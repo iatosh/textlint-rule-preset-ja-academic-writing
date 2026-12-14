@@ -6,6 +6,7 @@ import noDoubledJoshi from "textlint-rule-no-doubled-joshi";
 import noDroppingRa from "textlint-rule-no-dropping-the-ra";
 import sentenceLength from "textlint-rule-sentence-length";
 import type { Fact, Wrapping } from "../wrap";
+import consistentCommaAndPeriod from "./consistent-comma-and-period";
 import maxConsecutiveNo from "./max-consecutive-no";
 import noDesuMasu from "./no-desu-masu";
 import noDoubleNegative from "./no-double-negative";
@@ -71,6 +72,14 @@ export const existingRules: Record<
 		rule: doubledJoshi,
 		fact: doubledJoshiFact,
 		defaults: { allow: ["も"], maxNo: 2 },
+	},
+	"consistent-comma-and-period": {
+		rule: consistentCommaAndPeriod,
+		fact: (found) => {
+			const [used, expected] = found.split(" ");
+			return `「${used}」ではなく「${expected}」を使います．`;
+		},
+		factOnly: true,
 	},
 	"no-desu-masu": { rule: noDesuMasu },
 	"no-double-negative": { rule: noDoubleNegative },

@@ -5,7 +5,7 @@ import preset from "../../src/index";
 
 const kernel = new TextlintKernel();
 
-async function reports(ruleId: string, text: string) {
+async function reports(ruleId: string, text: string, options = {}) {
 	const rule = preset.rules[ruleId];
 	if (rule === undefined) {
 		throw new Error(`the preset has no rule ${ruleId}`);
@@ -13,7 +13,7 @@ async function reports(ruleId: string, text: string) {
 	const result = await kernel.lintText(text, {
 		ext: ".md",
 		plugins: [{ pluginId: "markdown", plugin: markdown }],
-		rules: [{ ruleId, rule, options: {} }],
+		rules: [{ ruleId, rule, options }],
 	});
 	return result.messages;
 }
@@ -248,5 +248,88 @@ describe("no-double-negative", () => {
 		expect(
 			await reportedRanges("no-double-negative", "例はすくなくはない．"),
 		).toEqual([[4, 9]]);
+	});
+});
+
+describe("consistent-comma-and-period", () => {
+	const id = "consistent-comma-and-period";
+	const ranges = async (text: string, options = {}) =>
+		(await reports(id, text, options)).map((message) => message.range);
+
+	it.each([
+		["精度は高く，速度も速い．誤差も小さい．", []],
+		["精度は高く、速度も速い。誤差も小さい。", []],
+		["精度は高く，速度も速い。誤差も小さい。", []],
+		["精度は高く，速度も速く，誤差は、小さい．", [[15, 16]]],
+		["精度は高い．速度も速い．誤差も小さい。", [[18, 19]]],
+		["精度は高く、速度も速い．", []],
+		["値は１，０００である．誤差は、小さく、無視できる．", []],
+		["`a，b、c` を実行する．", []],
+		["> 引用の中、です。\n\n本文は，こう書く．", []],
+	])(
+		"with no style, reports only the less used mark in %j",
+		async (text, expected) => {
+			expect(await ranges(text)).toEqual(expected);
+		},
+	);
+
+	it("keeps the mark seen first when two are used equally often", async () => {
+		expect(await ranges("精度は高く，速度は遅く、誤差は小さい．")).toEqual([
+			[11, 12],
+		]);
+	});
+
+	it.each([
+		[
+			"，．",
+			"精度は高く、速度も速い。",
+			[
+				[5, 6],
+				[11, 12],
+			],
+		],
+		["，．", "精度は高く，速度も速い．", []],
+		[
+			"、。",
+			"精度は高く，速度も速い．",
+			[
+				[5, 6],
+				[11, 12],
+			],
+		],
+		["，。", "精度は高く，速度も速い．", [[11, 12]]],
+		["，。", "精度は高く、速度も速い。", [[5, 6]]],
+	])(
+		"with style %s, reports every other mark in %j",
+		async (style, text, expected) => {
+			expect(await ranges(text, { style })).toEqual(expected);
+		},
+	);
+
+	it("rejects a style it does not know", async () => {
+		await expect(ranges("精度は高い．", { style: ",." })).rejects.toThrow(
+			'"style" must be one of',
+		);
+	});
+
+	it("says only which mark to use", async () => {
+		const [message] = await reports(
+			id,
+			"精度は高い．速度も速い．誤差も小さい。",
+		);
+		expect(message?.message).toBe("「。」ではなく「．」を使います．");
+	});
+
+	it("fixes the marks and leaves code alone", async () => {
+		const rule = preset.rules[id];
+		if (rule === undefined) {
+			throw new Error("no rule");
+		}
+		const result = await kernel.fixText("精度は高く、`a、b` は速い。", {
+			ext: ".md",
+			plugins: [{ pluginId: "markdown", plugin: markdown }],
+			rules: [{ ruleId: id, rule, options: { style: "，．" } }],
+		});
+		expect(result.output).toBe("精度は高く，`a、b` は速い．");
 	});
 });
