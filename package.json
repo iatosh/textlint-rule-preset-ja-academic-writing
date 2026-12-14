@@ -17,7 +17,8 @@
     "typecheck": "tsc --noEmit",
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "test": "vitest run",
-    "docs:norms": "npm run build && node scripts/docs-norms.cjs"
+    "docs:norms": "npm run build && node scripts/docs-norms.cjs",
+    "config:skill": "npm run build --silent && node dist/skill.js"
   },
   "keywords": [
     "textlint",
