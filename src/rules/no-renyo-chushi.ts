@@ -23,13 +23,8 @@ const noRenyoChushi: TextlintRuleReporter = (context) => {
 			}
 			const tokens = await tokenize(getSource(node));
 			tokens.forEach((token, index) => {
-				const before = tokens[index - 1];
 				const after = tokens[index + 1];
-				// A word with nothing before it in its clause is an item of a list
-				// (読み，書き，計算), not the end of a clause.
-				const endsAClause = before !== undefined && before.pos !== "記号";
 				if (
-					endsAClause &&
 					after !== undefined &&
 					COMMAS.includes(after.surface_form) &&
 					INFLECTED.includes(token.pos) &&

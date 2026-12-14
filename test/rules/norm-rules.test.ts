@@ -337,6 +337,9 @@ describe("consistent-comma-and-period", () => {
 			rules: [{ ruleId: id, rule, options: { style: "，．" } }],
 		});
 		expect(result.output).toBe("精度は高く，`a、b` は速い．");
+	});
+});
+
 describe("no-renyo-chushi", () => {
 	cases("no-renyo-chushi", [
 		["データを集め，特徴を抽出した．", [[4, 6]]],
@@ -356,8 +359,23 @@ describe("no-renyo-chushi", () => {
 		["入力に対し，出力を返す．", []],
 		["東京をはじめ，各地で行った．", []],
 		["まず，データを集めた．", []],
-		["読み，書き，計算を教える．", []],
+		[
+			"データを集め，並べ，比べた．",
+			[
+				[4, 6],
+				[7, 9],
+			],
+		],
 	]);
+
+	it("reports verbs used as nouns in a list, which have the same form", async () => {
+		expect(
+			await reportedRanges("no-renyo-chushi", "読み，書き，計算を教える．"),
+		).toEqual([
+			[0, 2],
+			[3, 5],
+		]);
+	});
 
 	it("misses a clause joined without a comma", async () => {
 		expect(
