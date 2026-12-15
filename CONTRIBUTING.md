@@ -48,7 +48,7 @@ npm test
 
 ## Releases
 
-No releases until the redesign is done; `package.json` stays at `0.0.0` until then. Once releases start:
+Versions below `1.0.0` may change a default or the text of a 規範 in a minor version.
 
 1. In the pull request, set the new version in `package.json`.
 2. Merge.
@@ -57,6 +57,12 @@ No releases until the redesign is done; `package.json` stays at `0.0.0` until th
    ```bash
    git tag -a vX.Y.Z -m vX.Y.Z
    git push origin vX.Y.Z
+   ```
+
+4. Publish that commit to npm. `prepack` builds first.
+
+   ```bash
+   npm publish
    ```
 
 Versions follow [Semantic Versioning](https://semver.org/). The pull request title's type picks the part: `fix:` is patch, `feat:` is minor, `feat!:` or a `BREAKING CHANGE:` footer is major. `docs:`, `chore:`, `refactor:`, and `test:` need no release.

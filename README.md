@@ -59,6 +59,14 @@ IDがそのまま textlint のルール名になる．「無効（候補）」�
 
 ## 使い方
 
+textlint 15 と一緒に入れる．
+
+```bash
+npm install --save-dev textlint@15 textlint-rule-preset-ja-academic-writing
+```
+
+`.textlintrc.json` に書く．
+
 ```json
 {
   "rules": {
