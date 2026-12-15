@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import preset from "./index";
 import { loadNorms } from "./norms";
 

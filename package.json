@@ -1,13 +1,19 @@
 {
   "name": "textlint-rule-preset-ja-academic-writing",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "日本語の学術文向けの textlint ルールプリセット",
   "author": "Satoshi Imamura",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iatosh/textlint-rule-preset-ja-academic-writing.git"
+  },
   "type": "commonjs",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": {
+    "ja-academic-writing": "dist/skill.js"
+  },
   "files": [
     "dist",
     "dict",
@@ -17,6 +23,7 @@
     "check": "biome check .",
     "typecheck": "tsc --noEmit",
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
     "test": "vitest run",
     "docs:norms": "npm run build && node scripts/docs-norms.cjs",
     "config:skill": "npm run build --silent && node dist/skill.js"
