@@ -5,11 +5,11 @@
 ## スキルが使う設定
 
 ```bash
-npx -y -p textlint-rule-preset-ja-academic-writing ja-academic-writing > <スキルの設定ファイル>
-npx -y -p textlint@15 -p textlint-rule-preset-ja-academic-writing textlint -c <スキルの設定ファイル> --format json <file>
+npx -y -p textlint-rule-preset-ja-academic-writing@0.1 ja-academic-writing > <スキルの設定ファイル>
+npx -y -p textlint@15 -p textlint-rule-preset-ja-academic-writing@0.1 textlint -c <スキルの設定ファイル> --format json <file>
 ```
 
-スキルは，依存を自分では持たない．`npx` が textlint とこのプリセットを取ってくる．textlint は 15 を指定する（16 にはまだ対応していない）．
+スキルは，依存を自分では持たない．`npx` が textlint とこのプリセットを取ってくる．textlint は 15 を指定する（16 にはまだ対応していない）．プリセットは版の範囲（`@0.1`）を指定する．1.0.0 より前は，マイナーの版で既定や規範の文面が変わりうるためである．
 
 設定ファイルは，スキルのフォルダの中に書く．書き手の作業フォルダに書くと，書き手の `.textlintrc.json` を上書きしてしまう．
 
@@ -24,7 +24,7 @@ npx -y -p textlint@15 -p textlint-rule-preset-ja-academic-writing textlint -c <�
 ## スキルが読んで判定する規範
 
 ```bash
-npx -y -p textlint-rule-preset-ja-academic-writing ja-academic-writing norms
+npx -y -p textlint-rule-preset-ja-academic-writing@0.1 ja-academic-writing norms
 ```
 
 まだルールのない規範を，`id`，`title`，`message`，`reason` の一覧で出力する．`message` と `reason` は，どちらか一方だけのこともある．次の2種類が入る．
